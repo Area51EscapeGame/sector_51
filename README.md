@@ -20,7 +20,7 @@ Ausführlich: siehe `docs/Sector51_Spielanleitung.pdf`.
 
 ## Im Browser spielen (ohne Installation)
 
-**https://razip5.github.io/sector-51/**
+**https://area51escapegame.github.io/**
 
 Link öffnen, warten bis das Spiel geladen ist (beim ersten Mal einige Sekunden),
 einmal ins Bild klicken, fertig. Läuft in aktuellen Versionen von Chrome, Edge,
