@@ -1,0 +1,57 @@
+# Baut die Browser-Version mit pygbag und veröffentlicht sie auf GitHub Pages.
+# Läuft bei jedem Push auf main (und auf Knopfdruck unter "Actions").
+#
+# Einmalig nötig: Repository -> Settings -> Pages -> Source: "GitHub Actions".
+name: Browser-Version (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: pygbag installieren
+        run: pip install pygbag==0.9.3
+
+      # Nur das kopieren, was das Spiel braucht (ohne PDF, .git, .github ...),
+      # damit der Download im Browser klein bleibt.
+      - name: Spieldateien zusammenstellen
+        run: |
+          mkdir -p dist/sector-51
+          cp *.py dist/sector-51/
+          cp -r levels puzzles states ui dist/sector-51/
+
+      - name: Browser-Version bauen
+        run: pygbag --build dist/sector-51
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/sector-51/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
