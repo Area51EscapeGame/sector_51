@@ -1,0 +1,799 @@
+{
+  "id": "l2",
+  "title": "EBENE 2",
+  "subtitle": "Hangar 18",
+  "seed": 18,
+  "look": {
+    "palette": "hangar",
+    "darkness": 0.56,
+    "slime": 0.05,
+    "particles": [
+      {
+        "type": "dust",
+        "rate": 4
+      },
+      {
+        "type": "sparks",
+        "rate": 0.12
+      }
+    ],
+    "sound": "hangar"
+  },
+  "intro": [
+    "Du: Ich bin drin. Hangar 18! Hier soll 1947 das Wrack aus Roswell gelandet sein.",
+    "Du: Der Weg nach unten führt bestimmt über den Lastenaufzug. Mal sehen, ob der funktioniert."
+  ],
+  "objectives": [
+    {
+      "text": "Repariere den Lastenaufzug",
+      "done": "l2_elevator_fixed",
+      "progress": [
+        "l2_panel_gear",
+        "l2_panel_cable_fixed",
+        "l2_panel_circuit_board"
+      ]
+    },
+    {
+      "text": "Fahr mit dem Aufzug nach unten"
+    }
+  ],
+  "map": [
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww----wwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwwwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwwwBB",
+    "BBwPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwwwBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..BB..BB..BBBBBBBBBBBBBBBBBB",
+    "##########################################################..##..##..##################",
+    "##########################################################..##..##..##################"
+  ],
+  "decor_random": [
+    {
+      "kinds": [
+        "crate_small",
+        "barrel_plain",
+        "shelf_rack",
+        "monitor"
+      ],
+      "count": 12,
+      "x": [
+        10,
+        50
+      ],
+      "variants": 4
+    },
+    {
+      "kinds": [
+        "crate_small",
+        "barrel_plain"
+      ],
+      "count": 5,
+      "x": [
+        70,
+        83
+      ],
+      "variants": 4
+    }
+  ],
+  "objects": [
+    {
+      "type": "decor",
+      "sprite": "girder_h",
+      "x": 2,
+      "y": 2,
+      "anchor": "top",
+      "width": 82
+    },
+    {
+      "type": "decor",
+      "sprite": "pipe_h",
+      "x": 2,
+      "y": 2,
+      "anchor": "top",
+      "dy": 13,
+      "width": 24
+    },
+    {
+      "type": "decor",
+      "sprite": "pipe_h:blue",
+      "x": 40,
+      "y": 2,
+      "anchor": "top",
+      "dy": 16,
+      "width": 30
+    },
+    {
+      "type": "decor",
+      "sprite": "cable_bundle",
+      "x": 8,
+      "y": 2,
+      "anchor": "top",
+      "dy": 10,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "cable_bundle",
+      "x": 27,
+      "y": 2,
+      "anchor": "top",
+      "dy": 10,
+      "width": 14
+    },
+    {
+      "type": "decor",
+      "sprite": "cable_bundle",
+      "x": 60,
+      "y": 2,
+      "anchor": "top",
+      "dy": 10,
+      "width": 12
+    },
+    {
+      "type": "decor",
+      "sprite": "steel_beam",
+      "x": 11,
+      "y": 11,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "steel_beam",
+      "x": 29,
+      "y": 11,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "steel_beam",
+      "x": 47,
+      "y": 11,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "steel_beam",
+      "x": 70,
+      "y": 11,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "pipe_v",
+      "x": 19,
+      "y": 11,
+      "width": 6
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_stripes",
+      "x": 4,
+      "y": 11,
+      "width": 4
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_stripes",
+      "x": 53,
+      "y": 11,
+      "width": 4
+    },
+    {
+      "type": "decor",
+      "sprite": "tool_rack",
+      "x": 40,
+      "y": 9
+    },
+    {
+      "type": "decor",
+      "sprite": "hangar_sign",
+      "x": 19,
+      "y": 7
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 5,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 14,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 23,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true,
+      "flicker": "broken"
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 33,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 43,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 49,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 56,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 63,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true,
+      "flicker": "broken"
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 72,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 80,
+      "y": 2,
+      "anchor": "top",
+      "cord": 14,
+      "cone": true
+    },
+    {
+      "type": "exit",
+      "id": "l2_elevator",
+      "name": "Lastenaufzug",
+      "sprite": "elevator",
+      "sprite_done": "elevator_on",
+      "x": 5,
+      "y": 11,
+      "exit_sound": "elevator",
+      "requires": {
+        "flags": [
+          "l2_elevator_fixed"
+        ]
+      },
+      "locked_text": [
+        "Ein Lastenaufzug nach unten. Er rührt sich nicht.",
+        "Du: Vielleicht verrät das Bedienfeld daneben mehr."
+      ],
+      "exit_text": [
+        "Du steigst ein und drückst den untersten Knopf. Er ist mit einem kleinen Alien-Kopf beschriftet.",
+        "Du: Das ist entweder ein Witz... oder ein sehr schlechtes Zeichen."
+      ]
+    },
+    {
+      "type": "receptacle",
+      "id": "l2_panel",
+      "name": "Bedienfeld",
+      "sprite": "elevator_panel",
+      "sprite_done": "elevator_panel_on",
+      "x": 8,
+      "y": 11,
+      "dx": 2,
+      "dy": -12,
+      "accepts": [
+        "gear",
+        "cable_fixed",
+        "circuit_board"
+      ],
+      "done_flag": "l2_elevator_fixed",
+      "show_missing": true,
+      "done_sound": "elevator",
+      "install_text": {
+        "gear": "Du setzt das Zahnrad ins Getriebe. Passt perfekt.",
+        "cable_fixed": "Du schließt das geflickte Kabel an. Es funkt kurz - dann hält es.",
+        "circuit_board": "Die Steuerplatine rastet ein. Die Anzeige flackert."
+      },
+      "missing_text": [
+        "Die Wartungsklappe des Bedienfelds ist offen. Hier fehlen Teile."
+      ],
+      "done_text": [
+        "Die Anzeige springt auf GRÜN. Der Aufzug brummt.",
+        "Du: Nächster Halt: ganz unten."
+      ],
+      "done_again_text": [
+        "Alles grün. Der Aufzug wartet."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l2_whiteboard",
+      "name": "Whiteboard",
+      "sprite": "whiteboard",
+      "x": 10,
+      "y": 11,
+      "dy": -18,
+      "document": {
+        "title": "Whiteboard",
+        "body": "FUNKDISZIPLIN!\n\nWegen Lauschern (Podcaster?!) wurde die Funkfrequenz zum Lager geändert.\n\nNEUE FREQUENZ = ALTE FREQUENZ + NUMMER DIESES HANGARS\n\nDie alte Frequenz kennt jeder, der einen Spind hat."
+      },
+      "journal": {
+        "title": "Whiteboard (Funk)",
+        "text": "Neue Lager-Frequenz = alte Frequenz + Nummer dieses Hangars. Die alte Frequenz steht angeblich in den Spinden."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l2_locker_a",
+      "name": "Spind (Hynek)",
+      "sprite": "locker",
+      "x": 13,
+      "y": 11,
+      "dx": 1,
+      "text": [
+        "Abgeschlossen. Darauf klebt ein Sticker: 'I WANT TO BELIEVE'."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "l2_locker_miller",
+      "name": "Spind (Miller)",
+      "sprite": "locker",
+      "sprite_done": "locker_open",
+      "x": 14,
+      "y": 11,
+      "dx": 1,
+      "puzzle": {
+        "type": "keypad",
+        "code": "318",
+        "title": "SPIND - MILLER",
+        "label": "3-stelliger Code"
+      },
+      "solved_text": [
+        "Klack! Der Spind springt auf.",
+        "Darin: ein schweres Zahnrad und ein Foto von Miller mit einem kleinen grauen Wesen beim Grillen.",
+        "An der Tür klebt ein Zettel: 'Alte Lager-Frequenz: 100,5 MHz'."
+      ],
+      "reward_items": [
+        "gear"
+      ],
+      "journal": {
+        "title": "Zettel in Millers Spind",
+        "text": "Alte Lager-Frequenz: 100,5 MHz."
+      },
+      "solved_again_text": [
+        "Nur noch das seltsame Grillfoto. Und der Zettel: 'Alte Lager-Frequenz: 100,5 MHz'."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l2_locker_c",
+      "name": "Spind (Lazar)",
+      "sprite": "locker",
+      "x": 15,
+      "y": 11,
+      "dx": 1,
+      "text": [
+        "Abgeschlossen. Jemand hat '115' in die Tür geritzt.",
+        "Du: Merke ich mir. Man weiß ja nie."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l2_cp_lockers",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 17,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "note",
+      "id": "l2_ufo",
+      "name": "Abdeckplane",
+      "sprite": "ufo_tarp",
+      "x": 21,
+      "y": 11,
+      "light": {
+        "radius": 60,
+        "color": [
+          110,
+          60,
+          200
+        ],
+        "dy": 10
+      },
+      "text": [
+        "Unter der Plane zeichnet sich etwas Rundes ab. Ein Schild: 'WETTERBALLON. NICHT ANFASSEN.'",
+        "Du hebst die Plane ein Stück an... und siehst kurz lila Licht pulsieren.",
+        "Du: Ein Wetterballon. Klar. Mit eigenem Herzschlag."
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "pedestal",
+      "x": 27,
+      "y": 11,
+      "dx": 2,
+      "text": [
+        "Ein Metallsockel mit einem Gesicht. Darauf brennt eine lila Flamme, die keine Wärme abgibt.",
+        "Du: Das gehört definitiv nicht zu einem Wetterballon."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_toolbox",
+      "name": "Werkzeugkasten",
+      "sprite": "toolbox",
+      "sprite_done": "toolbox_open",
+      "x": 35,
+      "y": 3,
+      "items": [
+        "tape"
+      ],
+      "open_text": [
+        "Im Werkzeugkasten liegt eine Rolle Isolierband.",
+        "Du: Damit kann man alles reparieren, sagt mein Onkel."
+      ],
+      "empty_text": [
+        "Nur noch krumme Nägel."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l2_poster",
+      "name": "Poster",
+      "sprite": "poster",
+      "x": 38,
+      "y": 3,
+      "dx": 2,
+      "dy": -2,
+      "text": [
+        "Ganz oben über den Regalen hängt ein Propaganda-Poster: \"WIR SIND NICHT ALLEIN - aber Sie schon, wenn Sie plaudern!\"",
+        "Darauf schweben drei fliegende Untertassen über der Wüste."
+      ],
+      "journal": {
+        "title": "Poster über den Regalen",
+        "text": "Auf dem Propaganda-Poster sind DREI Untertassen."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l2_bulletin",
+      "name": "Schwarzes Brett",
+      "sprite": "bulletin",
+      "x": 42,
+      "y": 11,
+      "dy": -18,
+      "document": {
+        "title": "Schwarzes Brett",
+        "body": "SICHERHEITSHINWEIS: Spindcodes werden ab sofort NICHT mehr notiert!\nMerkregel: Erst die Anzahl der Untertassen auf dem Propaganda-Poster, dahinter die Nummer dieses Hangars.\n\nKANTINE: Heute Roswell-Burger mit Wetterballon-Pommes.\n\nVERMISST: Kleiner grauer Mitbewohner, hört auf \"Zeta\". Bitte nicht füttern."
+      },
+      "journal": {
+        "title": "Schwarzes Brett",
+        "text": "Spindcode = Anzahl Untertassen auf dem Poster, dahinter die Hangar-Nummer."
+      }
+    },
+    {
+      "type": "puzzle",
+      "id": "l2_radio",
+      "name": "Funkgerät",
+      "sprite": "radio_desk",
+      "x": 45,
+      "y": 11,
+      "solved_flag": "l2_radio_heard",
+      "light": {
+        "radius": 30,
+        "color": [
+          60,
+          120,
+          220
+        ],
+        "dy": -4
+      },
+      "puzzle": {
+        "type": "radio",
+        "title": "FUNKGERÄT - LAGER",
+        "start": 96.0,
+        "target": 118.5
+      },
+      "solved_text": [
+        "Funk: ...rrrk... Lager an Hangar 18. Ich entriegle euch die Lagertür.",
+        "Funk: Die Ersatzplatine für den Aufzug liegt in Kiste Nummer 7. Das Brecheisen hängt im Lager an der Wand.",
+        "Funk: Passt im Wartungsschacht auf die Laser auf. Over.",
+        "Du: Danke, Lager. Over."
+      ],
+      "journal": {
+        "title": "Funkspruch vom Lager",
+        "text": "Lagertür entriegelt. Platine in KISTE 7, Brecheisen hängt im Lager."
+      },
+      "solved_again_text": [
+        "Funk: Kiste 7. Brecheisen an der Wand im Lager. Over."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_cable_reel",
+      "name": "Kabeltrommel",
+      "sprite": "cable_reel",
+      "sprite_done": "cable_reel_empty",
+      "x": 48,
+      "y": 11,
+      "items": [
+        "cable_broken"
+      ],
+      "open_text": [
+        "Du schneidest ein Stück Starkstromkabel ab. Leider ist es in der Mitte durchgeschmort.",
+        "Du: Mit Isolierband könnte man das flicken. (I: Inventar, dort mit E kombinieren)"
+      ],
+      "empty_text": [
+        "Der Rest des Kabels ist auch hinüber."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l2_cp_door",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 50,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "door",
+      "id": "l2_lager_door",
+      "name": "Lagertür",
+      "sprite": "door_metal",
+      "sprite_done": "door_metal_open",
+      "x": 52,
+      "y": 11,
+      "open_flag": "l2_radio_heard",
+      "requires": {
+        "flags": [
+          "l2_radio_heard"
+        ]
+      },
+      "locked_text": [
+        "Elektronisch verriegelt. Ein Schild: 'ÖFFNUNG NUR AUF ANWEISUNG DES LAGERS (FUNK)'."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l2_shaft_sign",
+      "name": "Warnschild",
+      "sprite": "sign_shaft",
+      "x": 55,
+      "y": 8,
+      "text": [
+        "WARTUNGSSCHACHT - LASERSICHERUNG AKTIV. Betreten nur mit Genehmigung."
+      ]
+    },
+    {
+      "type": "trigger",
+      "id": "l2_trig_shaft",
+      "x": 54,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Laserschranken... Ich warte lieber, bis sie aus sind. Und in den Gruben will ich auch nicht landen."
+      ]
+    },
+    {
+      "type": "laser",
+      "x": 57,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.4,
+      "off": 1.6
+    },
+    {
+      "type": "torch",
+      "style": "torch",
+      "x": 61,
+      "y": 8,
+      "dx": 5
+    },
+    {
+      "type": "torch",
+      "style": "torch",
+      "x": 65,
+      "y": 8,
+      "dx": 5
+    },
+    {
+      "type": "laser",
+      "x": 69,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.2,
+      "off": 1.6,
+      "offset": 0.7
+    },
+    {
+      "type": "checkpoint",
+      "id": "l2_cp_lager",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 71,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "container",
+      "id": "l2_crate_3",
+      "name": "Kiste Nr. 3",
+      "sprite": "crate",
+      "sprite_done": "crate_open",
+      "label": "3",
+      "x": 73,
+      "y": 11,
+      "requires": {
+        "items": [
+          "crowbar"
+        ]
+      },
+      "open_sound": "door",
+      "items": [],
+      "locked_text": [
+        "Eine zugenagelte Kiste mit der Nummer 3. Ohne Werkzeug geht die nicht auf."
+      ],
+      "open_text": [
+        "Styroporchips und ein Wackelkopf-Alien.",
+        "Du: Souvenir? Nein. Konzentration."
+      ],
+      "empty_text": [
+        "Die Kiste ist leer."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_crate_7",
+      "name": "Kiste Nr. 7",
+      "sprite": "crate",
+      "sprite_done": "crate_open",
+      "label": "7",
+      "x": 75,
+      "y": 11,
+      "requires": {
+        "items": [
+          "crowbar"
+        ]
+      },
+      "open_sound": "door",
+      "items": [
+        "circuit_board"
+      ],
+      "locked_text": [
+        "Eine zugenagelte Kiste mit der Nummer 7. Ohne Werkzeug geht die nicht auf."
+      ],
+      "open_text": [
+        "Du hebelst die Kiste auf. Zwischen Holzwolle liegt eine Steuerplatine!"
+      ],
+      "empty_text": [
+        "Die Kiste ist leer."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_crate_12",
+      "name": "Kiste Nr. 12",
+      "sprite": "crate",
+      "sprite_done": "crate_open",
+      "label": "12",
+      "x": 77,
+      "y": 11,
+      "requires": {
+        "items": [
+          "crowbar"
+        ]
+      },
+      "open_sound": "door",
+      "items": [],
+      "locked_text": [
+        "Eine zugenagelte Kiste mit der Nummer 12. Ohne Werkzeug geht die nicht auf."
+      ],
+      "open_text": [
+        "Lauter Akten mit dem Stempel 'PROJECT BLUE BOOK - ABGESCHLOSSEN'."
+      ],
+      "empty_text": [
+        "Die Kiste ist leer."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_crate_51",
+      "name": "Kiste Nr. 51",
+      "sprite": "crate",
+      "sprite_done": "crate_open",
+      "label": "51",
+      "x": 79,
+      "y": 11,
+      "requires": {
+        "items": [
+          "crowbar"
+        ]
+      },
+      "open_sound": "door",
+      "items": [],
+      "locked_text": [
+        "Eine zugenagelte Kiste mit der Nummer 51. Ohne Werkzeug geht die nicht auf."
+      ],
+      "open_text": [
+        "Eine Kiste voller Alufolie. Sehr, sehr viel Alufolie.",
+        "Du: Endlich weiß ich, wo mein Hut-Material herkommt."
+      ],
+      "empty_text": [
+        "Die Kiste ist leer."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l2_crowbar",
+      "name": "Werkzeugwand",
+      "sprite": "crowbar_rack",
+      "sprite_done": "crowbar_rack_empty",
+      "x": 81,
+      "y": 11,
+      "dy": -10,
+      "items": [
+        "crowbar"
+      ],
+      "open_text": [
+        "Du nimmst das Brecheisen von der Wand.",
+        "Du: Welche Kiste war es noch mal? Ah, steht im Journal."
+      ],
+      "empty_text": [
+        "Nur noch ein Kreide-Umriss, wo das Brecheisen hing."
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "barrel",
+      "x": 82,
+      "y": 11,
+      "dx": 4
+    }
+  ]
+}

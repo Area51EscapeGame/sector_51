@@ -1,0 +1,415 @@
+{
+  "id": "l4",
+  "title": "EBENE 4",
+  "subtitle": "Sektor 51 - Containment",
+  "seed": 51,
+  "look": {
+    "palette": "alien",
+    "darkness": 0.84,
+    "pulse": 0.35,
+    "slime": 0.75,
+    "particles": [
+      {
+        "type": "spores",
+        "rate": 7
+      }
+    ],
+    "sound": "alien"
+  },
+  "intro": [
+    "Du: Die Wände... atmen. Das ist kein Bunker mehr. Das ist ein Nest.",
+    "Du: Das Summen ist hier unten so laut, dass meine Zähne vibrieren. Die Quelle muss ganz am Ende sein."
+  ],
+  "objectives": [
+    {
+      "text": "Finde Z.",
+      "done": "l4_cocoon_done"
+    },
+    {
+      "text": "Schalte das Signal am Kern ab",
+      "done": "l4_signal_off"
+    },
+    {
+      "text": "Berühre den erloschenen Kern"
+    }
+  ],
+  "map": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO....OO.....O......OO...........O......OO..........OO......O..........OO.......O.........OO",
+    "OO.....O.............O...................O...........O....................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO........................................................................................OO",
+    "OO.P........O......................OO...................O.................................OO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "decor_random": [
+    {
+      "kinds": [
+        "mushroom",
+        "spore_pod",
+        "tentacle",
+        "eggs",
+        "slime_puddle"
+      ],
+      "count": 34,
+      "x": [
+        4,
+        88
+      ],
+      "variants": 5
+    },
+    {
+      "kinds": [
+        "vine_hang"
+      ],
+      "count": 22,
+      "x": [
+        3,
+        88
+      ],
+      "variants": 6,
+      "where": "ceiling"
+    }
+  ],
+  "objects": [
+    {
+      "type": "decor",
+      "sprite": "stair_door:on",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "type": "decor",
+      "sprite": "alien_machine:1",
+      "x": 11,
+      "y": 11,
+      "light": {
+        "radius": 30,
+        "color": [
+          110,
+          255,
+          150
+        ],
+        "dy": -6
+      },
+      "pulse": true
+    },
+    {
+      "type": "note",
+      "id": "l4_printout",
+      "name": "Gerahmter Ausdruck",
+      "sprite": "printout_frame",
+      "x": 8,
+      "y": 11,
+      "dy": -20,
+      "document": {
+        "title": "Ausdruck - Big Ear Radioteleskop, 15.08.1977",
+        "body": "Lange Spalten aus Zahlen und Buchstaben. Eine Folge ist rot eingekreist:\n\n6 E Q U J 5\n\nDarunter hat jemand in sauberer Handschrift notiert:\n\"Unser erster Gruß an die Erde. Sie haben ihn 'Wow!' genannt.\""
+      },
+      "text": [
+        "Du: Das Wow!-Signal! Das war ein Gruß?!"
+      ],
+      "journal": {
+        "title": "Big-Ear-Ausdruck",
+        "text": "Das Wow!-Signal 6 E Q U J 5 war 'unser erster Gruß an die Erde'."
+      }
+    },
+    {
+      "type": "checkpoint",
+      "id": "l4_cp_start",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 16,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "laser",
+      "x": 19,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.3,
+      "off": 1.7,
+      "color": [
+        190,
+        90,
+        255
+      ]
+    },
+    {
+      "type": "decor",
+      "sprite": "eggs:2",
+      "x": 32,
+      "y": 11,
+      "light": {
+        "radius": 26,
+        "color": [
+          150,
+          90,
+          200
+        ]
+      },
+      "pulse": true
+    },
+    {
+      "type": "container",
+      "id": "l4_cocoon",
+      "name": "Pulsierender Kokon",
+      "sprite": "cocoon",
+      "sprite_done": "cocoon:open",
+      "x": 38,
+      "y": 11,
+      "pulse": true,
+      "light": {
+        "radius": 32,
+        "color": [
+          200,
+          80,
+          200
+        ]
+      },
+      "requires": {
+        "items": [
+          "laser_cutter"
+        ]
+      },
+      "consume": [
+        "laser_cutter"
+      ],
+      "items": [
+        "crystal"
+      ],
+      "locked_text": [
+        "Stimme (aus dem Kokon): Psst! Hier drin! Ich bin Z.!",
+        "Z: Hol mich hier raus - du brauchst etwas Scharfes. Weiter hinten liegt die Ausrüstung einer Forscherin."
+      ],
+      "open_text": [
+        "Du schneidest den Kokon vorsichtig auf. Zwei riesige schwarze Augen blinzeln dich an.",
+        "Z: Endlich! Danke. Ich habe dir die Mail geschickt.",
+        "Z: Nicht alle von uns wollten die Erde beherrschen. Manche wollten nur Gäste sein.",
+        "Z: Der Kern am Ende dieser Ebene sendet das Summen. Mit diesem Kristall öffnest du seine Konsole.",
+        "Z: Der Abschaltcode ist unser allererster Gruß an euch. Die Zeichen dafür stehen auf der Glyphentafel in der Brutkammer."
+      ],
+      "journal": {
+        "title": "Z. im Kokon",
+        "text": "Abschaltcode = unser erster Gruß an die Erde (als Glyphen). Übersetzung auf der Glyphentafel in der Brutkammer. Konsole braucht Z.s Kristall."
+      },
+      "empty_text": [
+        "Z: Der Code ist unser erster Gruß. Die Glyphentafel übersetzt ihn. Ich glaube an dich!"
+      ]
+    },
+    {
+      "type": "laser",
+      "x": 42,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.2,
+      "off": 1.6,
+      "offset": 0.5,
+      "color": [
+        190,
+        90,
+        255
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l4_backpack",
+      "name": "Rucksack",
+      "sprite": "backpack",
+      "sprite_done": "backpack:open",
+      "x": 48,
+      "y": 11,
+      "items": [
+        "laser_cutter"
+      ],
+      "open_text": [
+        "Der Rucksack einer Forscherin. Auf dem Namensschild: 'Dr. S. - Sektor 51'. Darin ein Laserschneider.",
+        "Du: Etwas Scharfes. Z. wird sich freuen."
+      ],
+      "empty_text": [
+        "Nur noch ein angebissener Müsliriegel."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l4_cp_hatchery",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 50,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "decor",
+      "sprite": "cocoon:1",
+      "x": 59,
+      "y": 11,
+      "pulse": true
+    },
+    {
+      "type": "decor",
+      "sprite": "cocoon:2",
+      "x": 62,
+      "y": 11,
+      "pulse": true
+    },
+    {
+      "type": "decor",
+      "sprite": "alien_machine:2",
+      "x": 64,
+      "y": 11,
+      "light": {
+        "radius": 30,
+        "color": [
+          170,
+          100,
+          255
+        ],
+        "dy": -6
+      },
+      "pulse": true
+    },
+    {
+      "type": "note",
+      "id": "l4_glyphs",
+      "name": "Glyphentafel",
+      "sprite": "glyph_wall",
+      "x": 54,
+      "y": 11,
+      "dy": -14,
+      "light": {
+        "radius": 34,
+        "color": [
+          150,
+          90,
+          220
+        ]
+      },
+      "document": {
+        "title": "Glyphentafel (mit Kreide übersetzt)",
+        "body": "Fremde Zeichen, darunter eine Übersetzung in Kreide:\n\n6 = [g:spirale] Spirale     A = [g:mond] Mond\nE = [g:auge] Auge     X = [g:kreuz] Kreuz\nQ = [g:dreizack] Dreizack     7 = [g:raute] Raute\nU = [g:welle] Welle     B = [g:dreieck] Dreieck\nJ = [g:haken] Haken     0 = [g:ring] Ring\n5 = [g:stern] Stern     Z = [g:blitz] Blitz"
+      },
+      "journal": {
+        "title": "Glyphentafel",
+        "text": "6=Spirale, E=Auge, Q=Dreizack, U=Welle, J=Haken, 5=Stern, A=Mond, X=Kreuz, 7=Raute, B=Dreieck, 0=Ring, Z=Blitz."
+      }
+    },
+    {
+      "type": "laser",
+      "x": 66,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.2,
+      "off": 1.4,
+      "offset": 1.1,
+      "color": [
+        190,
+        90,
+        255
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l4_cp_core",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 72,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "puzzle",
+      "id": "l4_console",
+      "name": "Konsole",
+      "sprite": "glyph_console",
+      "sprite_done": "glyph_console:done",
+      "x": 78,
+      "y": 11,
+      "solved_flag": "l4_signal_off",
+      "requires": {
+        "items": [
+          "crystal"
+        ]
+      },
+      "consume": [
+        "crystal"
+      ],
+      "locked_text": [
+        "Eine fremdartige Konsole. In der Mitte ist eine kristallförmige Vertiefung. Ohne den passenden Kristall reagiert sie nicht."
+      ],
+      "puzzle": {
+        "type": "glyphs",
+        "title": "KERN-KONSOLE",
+        "glyphs": [
+          "mond",
+          "auge",
+          "blitz",
+          "welle",
+          "kreuz",
+          "spirale",
+          "raute",
+          "stern",
+          "ring",
+          "dreizack",
+          "dreieck",
+          "haken"
+        ],
+        "solution": [
+          "spirale",
+          "auge",
+          "dreizack",
+          "welle",
+          "haken",
+          "stern"
+        ]
+      },
+      "solved_text": [
+        "Der Kristall leuchtet grell auf. Das Summen wird leiser... und leiser...",
+        "Du: Jetzt nur noch den Kern berühren. Hoffentlich beißt er nicht."
+      ],
+      "solved_again_text": [
+        "Die Konsole ist dunkel. Der Kern wartet."
+      ]
+    },
+    {
+      "type": "exit",
+      "id": "l4_core",
+      "name": "Signal-Kern",
+      "sprite": "core",
+      "sprite_done": "core:off",
+      "x": 82,
+      "y": 11,
+      "pulse": true,
+      "light": {
+        "radius": 80,
+        "color": [
+          170,
+          90,
+          255
+        ],
+        "dy": -10
+      },
+      "requires": {
+        "flags": [
+          "l4_signal_off"
+        ]
+      },
+      "exit_sound": "shutdown",
+      "locked_text": [
+        "Der Kern pulsiert. Das Summen ist ohrenbetäubend. Anfassen? Lieber nicht, solange er noch sendet."
+      ],
+      "exit_text": [
+        "Du legst die Hand auf den Kern. Er ist warm... und dann ganz still."
+      ]
+    }
+  ]
+}

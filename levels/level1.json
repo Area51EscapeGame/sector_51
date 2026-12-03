@@ -1,0 +1,567 @@
+{
+  "id": "l1",
+  "title": "EBENE 1",
+  "subtitle": "Außengelände - Groom Lake, Nevada",
+  "seed": 1947,
+  "look": {
+    "palette": "desert",
+    "darkness": 0.38,
+    "rain": true,
+    "slime": 0.0,
+    "particles": [],
+    "sound": "desert"
+  },
+  "intro": [
+    "Du: Hier ist \"Die Wahrheit ist da draußen\", Folge 51. Live. Und es regnet. Natürlich.",
+    "Du: Ich stehe am Zaun der Area 51. Heute hole ich mir den Beweis.",
+    "Du: Wichtige Hinweise schreibe ich automatisch in mein Journal (Taste J). A/D: laufen, Leertaste: springen, E: untersuchen."
+  ],
+  "objectives": [
+    {
+      "text": "Finde einen Weg ins Wachhäuschen",
+      "done": "l1_door_open"
+    },
+    {
+      "text": "Durchsuche das Wachhäuschen",
+      "done": "l1_keyhook_done"
+    },
+    {
+      "text": "Bring den Torantrieb zum Laufen",
+      "done": "l1_gate_power"
+    },
+    {
+      "text": "Finde den Torcode heraus",
+      "done": "l1_gate_open"
+    },
+    {
+      "text": "Ab in den Hangar 18!"
+    }
+  ],
+  "map": [
+    "............................................................................F.....................",
+    "............................................................................F.....................",
+    "............................................................................F..................###",
+    "##..........................................................................F..................###",
+    "##..........................................................................F..................###",
+    "##..........................................................................F......BBBBBBBBBBBB###",
+    "##..........................................................................F.......wwwwwwwwww.###",
+    "##.........................................BBBBBBBBBBBBB............................wwwwwwwwww.###",
+    "##..........................................BwwwwwwwwwB.............................wwwwwwwwww####",
+    "###.........................................BwwwwwwwwwB.............................wwwwwwwwww####",
+    "###..........................................wwwwwwwww..............................wwwwwwwwww####",
+    "###.P...........##...........................wwwwwwwww..............................wwwwwwwwww####",
+    "##################################################################################################",
+    "##################################################################################################",
+    "##################################################################################################"
+  ],
+  "decor_random": [
+    {
+      "kinds": [
+        "bush",
+        "thornbush",
+        "stone_small",
+        "sign_small"
+      ],
+      "count": 16,
+      "x": [
+        3,
+        38
+      ],
+      "variants": 4
+    },
+    {
+      "kinds": [
+        "barrel_plain",
+        "crate_small",
+        "bush",
+        "stone_small"
+      ],
+      "count": 10,
+      "x": [
+        56,
+        74
+      ],
+      "variants": 4
+    },
+    {
+      "kinds": [
+        "thornbush",
+        "stone_small",
+        "barbed_coil"
+      ],
+      "count": 6,
+      "x": [
+        78,
+        93
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "type": "decor",
+      "sprite": "radio_mast",
+      "x": 66,
+      "y": 11,
+      "light": {
+        "radius": 26,
+        "color": [
+          255,
+          60,
+          40
+        ],
+        "dy": -73,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "fence",
+      "x": 62,
+      "y": 11,
+      "width": 29
+    },
+    {
+      "type": "note",
+      "id": "l1_trash",
+      "name": "Mülltonne",
+      "sprite": "trash_can",
+      "x": 6,
+      "y": 11,
+      "document": {
+        "title": "Alte Zeitung (aus der Mülltonne)",
+        "body": "ROSWELL DAILY RECORD\nDIENSTAG, 8. JULI 1947\n\nARMEE BIRGT \"FLIEGENDE UNTERTASSE\" AUF RANCH BEI ROSWELL\n\nDer Flugplatz meldet, man habe eine fliegende Scheibe sichergestellt. Ein Rancher hatte seltsame Trümmer gefunden.\n\nNachtrag am nächsten Tag: Es war nur ein Wetterballon."
+      },
+      "text": [
+        "Du: Wer wirft denn eine Zeitung von 1947 weg? Und warum liegt sie HIER?"
+      ],
+      "journal": {
+        "title": "Alte Zeitung",
+        "text": "Roswell Daily Record vom Dienstag, 8. Juli 1947: Meldung über eine geborgene 'fliegende Scheibe'."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l1_sign",
+      "name": "Warnschild",
+      "sprite": "sign_warning",
+      "x": 9,
+      "y": 11,
+      "text": [
+        "SPERRGEBIET. Betreten verboten. Fotografieren verboten. Von der Schusswaffe wird Gebrauch gemacht.",
+        "Du: Fotografieren verboten. Zum Glück mache ich einen Podcast."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l1_note_post",
+      "name": "Zettel",
+      "sprite": "note_post",
+      "x": 11,
+      "y": 11,
+      "dx": 4,
+      "document": {
+        "title": "Zettel am Pfosten",
+        "body": "Dave,\n\nder Schlüssel fürs Wachhäuschen liegt wie immer unter dem Stein beim DRITTEN Kaktus. Zähl von hier aus mit, das schaffst du!\n\n- Sgt. Miller"
+      },
+      "text": [
+        "Du: Dritter Kaktus. Ich sollte unterwegs mitzählen."
+      ],
+      "journal": {
+        "title": "Zettel von Sgt. Miller",
+        "text": "Wachhaus-Schlüssel liegt unter dem Stein beim DRITTEN Kaktus (vom Zettel aus gezählt)."
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "cactus",
+      "x": 14,
+      "y": 11
+    },
+    {
+      "type": "note",
+      "id": "l1_stone_a",
+      "name": "Stein",
+      "sprite": "stone",
+      "x": 15,
+      "y": 11,
+      "text": [
+        "Du: Darunter sitzt nur ein Skorpion. Er schaut mich vorwurfsvoll an. Das war wohl Kaktus Nummer 1."
+      ]
+    },
+    {
+      "type": "trigger",
+      "id": "l1_trig_light",
+      "x": 18,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Ein Suchscheinwerfer! Wenn der Lichtkegel kommt, verstecke ich mich hinter den Felsen."
+      ]
+    },
+    {
+      "type": "searchlight",
+      "id": "l1_searchlight",
+      "x": 27,
+      "y": 11,
+      "dx": 8,
+      "sweep": [
+        20,
+        37
+      ],
+      "period": 6.0
+    },
+    {
+      "type": "cover",
+      "sprite": "boulder",
+      "x": 23,
+      "y": 11
+    },
+    {
+      "type": "decor",
+      "sprite": "cactus",
+      "x": 30,
+      "y": 11
+    },
+    {
+      "type": "note",
+      "id": "l1_stone_b",
+      "name": "Stein",
+      "sprite": "stone",
+      "x": 31,
+      "y": 11,
+      "dx": 2,
+      "text": [
+        "Du: Nichts. Nur Kaktus Nummer 2 schaut mir zu."
+      ]
+    },
+    {
+      "type": "cover",
+      "sprite": "boulder",
+      "x": 33,
+      "y": 11
+    },
+    {
+      "type": "torch",
+      "style": "barrel",
+      "x": 38,
+      "y": 11
+    },
+    {
+      "type": "checkpoint",
+      "id": "l1_cp_guardhouse",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 39,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "decor",
+      "sprite": "cactus",
+      "x": 41,
+      "y": 11
+    },
+    {
+      "type": "container",
+      "id": "l1_stone_key",
+      "name": "Stein",
+      "sprite": "stone",
+      "sprite_done": "stone_red_moved",
+      "x": 42,
+      "y": 11,
+      "items": [
+        "key_guardhouse"
+      ],
+      "open_text": [
+        "Unter dem Stein beim dritten Kaktus liegt ein kleiner Schlüssel!",
+        "Du: Sicherheitsstufe: Fußmatte."
+      ],
+      "empty_text": [
+        "Nur noch Sand und ein beleidigter Käfer."
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "torch",
+      "x": 43,
+      "y": 9,
+      "dx": 8,
+      "dy": -4
+    },
+    {
+      "type": "door",
+      "id": "l1_door",
+      "name": "Tür (Wachhaus)",
+      "sprite": "door_metal",
+      "sprite_done": "door_metal_open",
+      "x": 44,
+      "y": 11,
+      "requires": {
+        "items": [
+          "key_guardhouse"
+        ]
+      },
+      "consume": [
+        "key_guardhouse"
+      ],
+      "locked_text": [
+        "Abgeschlossen. Auf dem Schloss steht 'WACHE 2'."
+      ],
+      "open_text": [
+        "Der Schlüssel passt. Die Tür quietscht auf."
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "lamp",
+      "x": 49,
+      "y": 8,
+      "anchor": "top",
+      "dx": 4
+    },
+    {
+      "type": "note",
+      "id": "l1_desk",
+      "name": "Schreibtisch",
+      "sprite": "table_newspaper",
+      "x": 46,
+      "y": 11,
+      "text": [
+        "Ein voller Aschenbecher und ein Kreuzworträtsel.",
+        "\"Geheime Militärbasis mit 4 Buchstaben?\" - Jemand hat 'AREA' eingetragen."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l1_keyhook",
+      "name": "Schlüsselbrett",
+      "sprite": "key_board",
+      "sprite_done": "key_board_empty",
+      "x": 50,
+      "y": 10,
+      "dy": -4,
+      "items": [
+        "jeep_key"
+      ],
+      "open_text": [
+        "Am Brett hängt ein Autoschlüssel mit einem kleinen Alien als Anhänger.",
+        "Du: Die Leute hier haben echt Humor. Oder sie wissen mehr."
+      ],
+      "empty_text": [
+        "Leere Haken."
+      ]
+    },
+    {
+      "type": "note",
+      "id": "l1_orders",
+      "name": "Dienstanweisung",
+      "sprite": "note_wall",
+      "x": 52,
+      "y": 10,
+      "dy": -6,
+      "document": {
+        "title": "Dienstanweisung - Tor 3",
+        "body": "1. Der Torantrieb läuft nur mit eingesetzter Hauptsicherung. Die Ersatzsicherung liegt im Handschuhfach des Jeeps.\n\n2. Neuer Torcode: Tag und Monat, an dem die Zeitung den \"Vorfall\" gemeldet hat. Vierstellig (TTMM), also z. B. 3112 für den 31. Dezember.\n\n3. Den Code NIEMALS aufschreiben!\n\n- Sgt. Miller"
+      },
+      "text": [
+        "Du: Welche Zeitung? Hier liegt keine... Hab ich irgendwo eine gesehen?"
+      ],
+      "journal": {
+        "title": "Dienstanweisung Tor 3",
+        "text": "Torcode = Tag + Monat der Zeitungsmeldung über den 'Vorfall', vierstellig TTMM. Ersatzsicherung im Handschuhfach des Jeeps."
+      }
+    },
+    {
+      "type": "door",
+      "id": "l1_backdoor",
+      "name": "Hintertür",
+      "sprite": "door_metal",
+      "sprite_done": "door_metal_open",
+      "x": 54,
+      "y": 11,
+      "open_text": [
+        "Die Hintertür hat innen nur einen Riegel. Du schiebst ihn zur Seite."
+      ]
+    },
+    {
+      "type": "container",
+      "id": "l1_jeep",
+      "name": "Jeep",
+      "sprite": "jeep",
+      "x": 57,
+      "y": 11,
+      "requires": {
+        "items": [
+          "jeep_key"
+        ]
+      },
+      "consume": [
+        "jeep_key"
+      ],
+      "items": [
+        "fuse"
+      ],
+      "locked_text": [
+        "Ein Militär-Jeep. Das Handschuhfach ist abgeschlossen."
+      ],
+      "open_text": [
+        "Im Handschuhfach: eine dicke Sicherung - und eine Packung Alien-Kekse.",
+        "Du: Die Kekse lasse ich lieber liegen."
+      ],
+      "empty_text": [
+        "Nur noch die Alien-Kekse. Nein danke."
+      ]
+    },
+    {
+      "type": "decor",
+      "sprite": "floodlight",
+      "x": 63,
+      "y": 11,
+      "light": {
+        "radius": 60,
+        "color": [
+          220,
+          220,
+          190
+        ],
+        "dy": -18
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "floodlight",
+      "x": 71,
+      "y": 11,
+      "light": {
+        "radius": 60,
+        "color": [
+          220,
+          220,
+          190
+        ],
+        "dy": -18
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "barbed_coil",
+      "x": 67,
+      "y": 11,
+      "width": 3
+    },
+    {
+      "type": "receptacle",
+      "id": "l1_fusebox",
+      "name": "Sicherungskasten",
+      "sprite": "fusebox",
+      "sprite_done": "fusebox_on",
+      "x": 74,
+      "y": 11,
+      "dy": -14,
+      "accepts": [
+        "fuse"
+      ],
+      "done_flag": "l1_gate_power",
+      "done_sound": "install",
+      "install_text": {
+        "fuse": "Du setzt die Sicherung ein. KLACK! Ein Summen geht durch den Zaun."
+      },
+      "missing_text": [
+        "Ein Sicherungskasten für den Torantrieb. Die Hauptsicherung fehlt."
+      ],
+      "done_text": [
+        "Du: Strom ist da. Jetzt brauche ich nur noch den Code."
+      ],
+      "done_again_text": [
+        "Der Sicherungskasten summt zufrieden."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "l1_keypad",
+      "name": "Tastenfeld",
+      "sprite": "keypad",
+      "sprite_done": "keypad_ok",
+      "x": 75,
+      "y": 11,
+      "dx": 3,
+      "dy": -16,
+      "requires": {
+        "flags": [
+          "l1_gate_power"
+        ]
+      },
+      "solved_flag": "l1_gate_open",
+      "locked_text": [
+        "Das Tastenfeld ist dunkel. Kein Strom."
+      ],
+      "puzzle": {
+        "type": "keypad",
+        "code": "0807",
+        "title": "TOR 3",
+        "label": "Code: TTMM"
+      },
+      "solved_text": [
+        "*BIEP* Das Tor rattert nach oben.",
+        "Du: Erste Erkenntnis: Die Regierung liest Zeitung. Alte Zeitung."
+      ],
+      "solved_again_text": [
+        "Das Tor ist offen."
+      ]
+    },
+    {
+      "type": "door",
+      "id": "l1_gate",
+      "name": "Tor",
+      "sprite": "gate",
+      "x": 76,
+      "y": 11,
+      "interactive": false,
+      "slide": true,
+      "open_flag": "l1_gate_open"
+    },
+    {
+      "type": "trigger",
+      "id": "l1_trig_hangar",
+      "x": 79,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Hangar 18. Wenn die Gerüchte stimmen, ist da drin mehr als nur Flugzeuge."
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "lamp",
+      "x": 85,
+      "y": 6,
+      "anchor": "top"
+    },
+    {
+      "type": "torch",
+      "style": "lamp",
+      "x": 92,
+      "y": 6,
+      "anchor": "top"
+    },
+    {
+      "type": "exit",
+      "id": "l1_exit",
+      "name": "Hangar 18",
+      "sprite": "hangar_door",
+      "x": 87,
+      "y": 11,
+      "requires": {
+        "flags": [
+          "l1_gate_open"
+        ]
+      },
+      "exit_text": [
+        "Das Hangartor steht einen Spalt offen. Du quetschst dich hindurch...",
+        "Du: Folge 51, Teil 2: Wir sind drin. Und endlich im Trockenen."
+      ]
+    }
+  ]
+}

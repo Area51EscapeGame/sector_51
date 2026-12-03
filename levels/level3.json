@@ -1,0 +1,765 @@
+{
+  "id": "l3",
+  "title": "EBENE 3",
+  "subtitle": "Labor-Ebene - Stromausfall",
+  "seed": 115,
+  "look": {
+    "palette": "lab",
+    "darkness": 0.72,
+    "slime": 0.3,
+    "particles": [
+      {
+        "type": "dust",
+        "rate": 3
+      }
+    ],
+    "sound": "lab"
+  },
+  "intro": [
+    "Du: Die Aufzugtür geht auf. Stockdunkel. Nur Notlichter blinken rot.",
+    "Du: Hier unten ist der Strom ausgefallen. Und irgendwas tropft. Grün.",
+    "Du: Die Tür nach unten braucht bestimmt Strom. Ich muss den Notstrom-Generator zum Laufen bringen."
+  ],
+  "objectives": [
+    {
+      "text": "Bring den Notstrom-Generator zum Laufen",
+      "done": "l3_power",
+      "progress": [
+        "l3_wired",
+        "l3_generator_fuel_cell"
+      ]
+    },
+    {
+      "text": "Nimm die Treppe nach unten (B4)"
+    }
+  ],
+  "map": [
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..BB..BBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "###############################################################..##..###########################",
+    "###############################################################..##..###########################"
+  ],
+  "decor_random": [
+    {
+      "kinds": [
+        "lab_desk",
+        "file_cabinet",
+        "slime_puddle",
+        "broken_tube",
+        "crate_small"
+      ],
+      "count": 22,
+      "x": [
+        6,
+        93
+      ],
+      "variants": 4
+    }
+  ],
+  "objects": [
+    {
+      "type": "decor",
+      "sprite": "pipe_h",
+      "x": 2,
+      "y": 2,
+      "anchor": "top",
+      "dy": 2,
+      "width": 92
+    },
+    {
+      "type": "decor",
+      "sprite": "cable_bundle",
+      "x": 18,
+      "y": 2,
+      "anchor": "top",
+      "dy": 8,
+      "width": 12
+    },
+    {
+      "type": "decor",
+      "sprite": "cable_bundle",
+      "x": 56,
+      "y": 2,
+      "anchor": "top",
+      "dy": 8,
+      "width": 10
+    },
+    {
+      "type": "decor",
+      "sprite": "elevator_on",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "type": "decor",
+      "sprite": "monitor:2",
+      "x": 10,
+      "y": 11,
+      "dy": -12,
+      "power_flag": "l3_power"
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 6,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 15,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 25,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 34,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ],
+      "flicker": "broken"
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 44,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 52,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 60,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 70,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ],
+      "flicker": "broken"
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 80,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "torch",
+      "style": "cold_lamp",
+      "x": 89,
+      "y": 2,
+      "anchor": "top",
+      "cord": 10,
+      "cone": true,
+      "power_flag": "l3_power",
+      "color": [
+        150,
+        230,
+        190
+      ]
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_light",
+      "x": 11,
+      "y": 2,
+      "anchor": "top",
+      "light": {
+        "radius": 34,
+        "color": [
+          200,
+          40,
+          30
+        ],
+        "dy": 4,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_light",
+      "x": 30,
+      "y": 2,
+      "anchor": "top",
+      "light": {
+        "radius": 34,
+        "color": [
+          200,
+          40,
+          30
+        ],
+        "dy": 4,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_light",
+      "x": 48,
+      "y": 2,
+      "anchor": "top",
+      "light": {
+        "radius": 34,
+        "color": [
+          200,
+          40,
+          30
+        ],
+        "dy": 4,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_light",
+      "x": 66,
+      "y": 2,
+      "anchor": "top",
+      "light": {
+        "radius": 34,
+        "color": [
+          200,
+          40,
+          30
+        ],
+        "dy": 4,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "warning_light",
+      "x": 84,
+      "y": 2,
+      "anchor": "top",
+      "light": {
+        "radius": 34,
+        "color": [
+          200,
+          40,
+          30
+        ],
+        "dy": 4,
+        "blink": true
+      }
+    },
+    {
+      "type": "decor",
+      "sprite": "lab_tank:green",
+      "x": 21,
+      "y": 11,
+      "light": {
+        "radius": 36,
+        "color": [
+          60,
+          160,
+          90
+        ],
+        "dy": 6
+      },
+      "pulse": true
+    },
+    {
+      "type": "decor",
+      "sprite": "lab_tank:blue",
+      "x": 24,
+      "y": 11,
+      "light": {
+        "radius": 36,
+        "color": [
+          60,
+          110,
+          180
+        ],
+        "dy": 6
+      },
+      "pulse": true
+    },
+    {
+      "type": "decor",
+      "sprite": "lab_tank:purple",
+      "x": 35,
+      "y": 11,
+      "light": {
+        "radius": 36,
+        "color": [
+          120,
+          70,
+          180
+        ],
+        "dy": 6
+      },
+      "pulse": true
+    },
+    {
+      "type": "decor",
+      "sprite": "lab_tank:green",
+      "x": 38,
+      "y": 11,
+      "light": {
+        "radius": 36,
+        "color": [
+          60,
+          160,
+          90
+        ],
+        "dy": 6
+      },
+      "pulse": true
+    },
+    {
+      "type": "note",
+      "id": "l3_calendar",
+      "name": "Wandkalender",
+      "sprite": "calendar",
+      "x": 8,
+      "y": 11,
+      "dy": -18,
+      "document": {
+        "title": "Wandkalender - Juli",
+        "body": "JULI\n\nDrei Tage sind eingekreist:\n\n- der 1. (rot eingekreist)\n- der 7. (blau eingekreist)\n- der 15. (grün eingekreist)\n\nDaneben gekritzelt: \"Testflüge!!! Kaffee mitbringen.\""
+      },
+      "journal": {
+        "title": "Wandkalender (Büro)",
+        "text": "Juli: der 1. ist ROT, der 7. BLAU und der 15. GRÜN eingekreist (Testflüge)."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l3_norm",
+      "name": "Aushang",
+      "sprite": "note_wall",
+      "x": 14,
+      "y": 11,
+      "dy": -18,
+      "document": {
+        "title": "Aushang: Norm E-115",
+        "body": "KABELFARBEN IM GESAMTEN SEKTOR:\n\nRot = Plus\nBlau = Masse\nGelb = Zündung\nGrün = Steuerung\n\nWer das verwechselt, grillt den Generator. Und sich selbst."
+      },
+      "journal": {
+        "title": "Aushang Kabelfarben",
+        "text": "Rot = Plus, Blau = Masse, Gelb = Zündung, Grün = Steuerung."
+      }
+    },
+    {
+      "type": "checkpoint",
+      "id": "l3_cp_office",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 18,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "searchlight",
+      "id": "l3_camera",
+      "sprite": "security_cam",
+      "x": 30,
+      "y": 2,
+      "anchor": "top",
+      "ground": 11,
+      "sweep": [
+        22,
+        37
+      ],
+      "period": 5.0,
+      "beam_color": [
+        180,
+        255,
+        200
+      ]
+    },
+    {
+      "type": "trigger",
+      "id": "l3_trig_cam",
+      "x": 20,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Eine Kamera mit eigenem Notstrom. Hinter den Kisten sieht sie mich nicht."
+      ]
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 26,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 32,
+      "y": 11
+    },
+    {
+      "type": "puzzle",
+      "id": "l3_fuel_cabinet",
+      "name": "Brennstoffschrank",
+      "sprite": "fuel_cabinet",
+      "sprite_done": "fuel_cabinet:open",
+      "x": 41,
+      "y": 11,
+      "puzzle": {
+        "type": "keypad",
+        "code": "1157",
+        "title": "BRENNSTOFFLAGER E-115",
+        "label": "4-stelliger Code"
+      },
+      "solved_text": [
+        "Der Schrank zischt auf. Kalter Nebel quillt heraus.",
+        "Darin steht eine summende Brennstoffzelle."
+      ],
+      "reward_items": [
+        "fuel_cell"
+      ],
+      "solved_again_text": [
+        "Der Schrank ist leer."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l3_cp_generator",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 43,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "receptacle",
+      "id": "l3_generator",
+      "name": "Generator",
+      "sprite": "generator",
+      "sprite_done": "generator:on",
+      "x": 46,
+      "y": 11,
+      "accepts": [
+        "fuel_cell"
+      ],
+      "done_flag": "l3_power",
+      "done_sound": "generator",
+      "requires": {
+        "flags": [
+          "l3_wired"
+        ]
+      },
+      "show_missing": true,
+      "light_done": {
+        "radius": 50,
+        "color": [
+          90,
+          200,
+          120
+        ]
+      },
+      "locked_text": [
+        "Der Notstrom-Generator G-51. Der Steuerkasten daneben ist nicht verkabelt - so springt er nie an."
+      ],
+      "install_text": {
+        "fuel_cell": "Du schiebst die Brennstoffzelle in den Schacht. Der Generator röhrt los!"
+      },
+      "missing_text": [
+        "Verkabelt ist er jetzt. Aber der Brennstoffschacht ist leer."
+      ],
+      "done_text": [
+        "Überall springen die Lampen an. Strom!",
+        "Du: Element 115. Bob Lazar hatte also doch recht. Irgendwie."
+      ],
+      "done_again_text": [
+        "Der Generator brummt gleichmäßig."
+      ]
+    },
+    {
+      "type": "puzzle",
+      "id": "l3_wiring",
+      "name": "Steuerkasten",
+      "sprite": "wiring_box",
+      "sprite_done": "wiring_box:done",
+      "x": 51,
+      "y": 11,
+      "dy": -10,
+      "dx": 4,
+      "solved_flag": "l3_wired",
+      "puzzle": {
+        "type": "wires",
+        "title": "STEUERKASTEN G-51",
+        "wires": [
+          "rot",
+          "blau",
+          "gelb",
+          "gruen"
+        ],
+        "terminals": [
+          "dreieck",
+          "kreuz",
+          "kreis",
+          "quadrat"
+        ],
+        "solution": {
+          "rot": "kreis",
+          "gruen": "dreieck",
+          "blau": "quadrat",
+          "gelb": "kreuz"
+        }
+      },
+      "solved_text": [
+        "Alle Kabel sitzen. Eine kleine Lampe am Steuerkasten wird grün."
+      ],
+      "solved_again_text": [
+        "Die Kabel sitzen fest."
+      ]
+    },
+    {
+      "type": "exit",
+      "id": "l3_stairs",
+      "name": "Treppentür B4",
+      "sprite": "stair_door",
+      "sprite_done": "stair_door:on",
+      "x": 56,
+      "y": 11,
+      "requires": {
+        "flags": [
+          "l3_power"
+        ]
+      },
+      "locked_text": [
+        "Eine schwere Tür: 'TREPPENHAUS B4'. Ohne Strom bewegt sie sich keinen Millimeter."
+      ],
+      "exit_text": [
+        "Die Tür gleitet zur Seite. Eine Treppe führt in die Tiefe. Die Wände werden... weich?",
+        "Du: Okay. Das ist der Moment, in dem man im Film umdreht."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l3_cp_corridor",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 60,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "trigger",
+      "id": "l3_trig_corridor",
+      "x": 61,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Der Wartungsgang. Der Boden ist teilweise eingebrochen. Und es tropft Schleim von der Decke."
+      ]
+    },
+    {
+      "type": "laser",
+      "x": 71,
+      "y_top": 2,
+      "y_bottom": 11,
+      "on": 1.3,
+      "off": 1.7
+    },
+    {
+      "type": "door",
+      "id": "l3_vent",
+      "name": "Zugenagelter Durchgang",
+      "sprite": "vent_boards",
+      "sprite_done": "vent_boards:open",
+      "x": 75,
+      "y": 11,
+      "requires": {
+        "items": [
+          "crowbar"
+        ]
+      },
+      "locked_text": [
+        "Mit dicken Brettern zugenagelt. Dahinter: 'ARCHIV'. Mit Werkzeug ginge das..."
+      ],
+      "open_text": [
+        "Du hebelst die Bretter mit dem Brecheisen ab. Gut, dass du es aus dem Hangar mitgenommen hast!"
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "id": "l3_cp_archive",
+      "sprite": "checkpoint",
+      "sprite_done": "checkpoint_on",
+      "x": 77,
+      "y": 11,
+      "dx": 4
+    },
+    {
+      "type": "decor",
+      "sprite": "file_cabinet",
+      "x": 79,
+      "y": 11
+    },
+    {
+      "type": "decor",
+      "sprite": "file_cabinet:open",
+      "x": 83,
+      "y": 11
+    },
+    {
+      "type": "decor",
+      "sprite": "file_cabinet",
+      "x": 92,
+      "y": 11
+    },
+    {
+      "type": "note",
+      "id": "l3_mj12",
+      "name": "Akte MJ-12",
+      "sprite": "note_wall",
+      "x": 81,
+      "y": 11,
+      "dy": -14,
+      "document": {
+        "title": "AKTE MJ-12 / STRENG GEHEIM",
+        "body": "Betreff: Brennstofflager der Labor-Ebene\n\nDer Zugangscode des Schranks besteht aus den Tagen der {drei} Testflüge im Juli. Die Tage werden in der Reihenfolge ROT, GRÜN, BLAU direkt hintereinander geschrieben.\n\nVerantwortlich: Dr. {XXXXXXXXXX}\nProjekt: {XXXXXXXXXXXXXX}\n\nDie Gäste dürfen davon {NICHTS} erfahren."
+      },
+      "journal": {
+        "title": "Akte MJ-12",
+        "text": "Code Brennstoffschrank = Tage der Testflüge im Juli, in der Reihenfolge ROT, GRÜN, BLAU hintereinander."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l3_manual",
+      "name": "Wartungshandbuch",
+      "sprite": "lab_desk",
+      "x": 86,
+      "y": 11,
+      "document": {
+        "title": "Wartungshandbuch Generator G-51",
+        "body": "KAPITEL 4: STEUERKASTEN\n\nDie Klemmen sind mit Symbolen markiert:\n\nKreis = Plus\nDreieck = Steuerung\nQuadrat = Masse\nKreuz = Zündung\n\nWelche Farbe welches Kabel hat, steht im Norm-Aushang im Büro."
+      },
+      "journal": {
+        "title": "Wartungshandbuch G-51",
+        "text": "Klemmen: Kreis = Plus, Dreieck = Steuerung, Quadrat = Masse, Kreuz = Zündung."
+      }
+    },
+    {
+      "type": "note",
+      "id": "l3_z_note",
+      "name": "Zettel",
+      "sprite": "note_post",
+      "x": 90,
+      "y": 11,
+      "document": {
+        "title": "Krakeliger Zettel",
+        "body": "Du bist nah.\n\nDer Kern ist unter uns. Ich stecke in einem Kokon fest. Bring etwas Scharfes mit.\n\n- Z."
+      },
+      "text": [
+        "Du: Z.! Der Absender meiner Mail. Er ist hier unten?"
+      ],
+      "journal": {
+        "title": "Zettel von Z.",
+        "text": "Z. steckt unten in einem Kokon fest und braucht etwas Scharfes."
+      }
+    }
+  ]
+}
