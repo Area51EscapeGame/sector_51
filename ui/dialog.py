@@ -3,16 +3,24 @@ Dialogbox mit Schreibmaschinen-Effekt.
 
 Texte können einen Sprecher haben: "Du: Hallo" zeigt "Du" als Namen an.
 Erlaubte Sprecher stehen in SPEAKERS, damit normale Sätze mit Doppelpunkt
-nicht falsch erkannt werden.
+nicht falsch erkannt werden. Jeder Sprecher hat eine eigene Farbe, und bei
+Funk, Handy und Lautsprecher zeigt ein kleines Symbol, woher die Stimme kommt.
 """
 import pygame
 
-from settings import (COLOR_ACCENT, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM, HEIGHT,
-                      KEYS_CONFIRM, WIDTH)
+from settings import (COLOR_ACCENT, COLOR_ALIEN, COLOR_BLUE, COLOR_GOLD, COLOR_GOOD,
+                      COLOR_TEXT, COLOR_TEXT_DIM, HEIGHT, KEYS_CONFIRM, WIDTH)
 from ui.pixel_font import LINE_HEIGHT, draw_text, text_width, wrap
 from ui.widgets import draw_panel
 
-SPEAKERS = ("Du", "Funk", "Lautsprecher", "Computer", "Stimme", "Notiz", "Z")
+SPEAKERS = ("Du", "Funk", "Lautsprecher", "Computer", "Stimme", "Notiz", "Z", "Hollis",
+            "Handy", "Wache")
+# Farbe des Namens; Sprecher, die hier fehlen, sind rot
+SPEAKER_COLORS = {"Du": COLOR_GOLD, "Z": COLOR_ALIEN, "Funk": COLOR_BLUE, "Handy": COLOR_BLUE,
+                  "Computer": COLOR_GOOD, "Stimme": COLOR_ALIEN}
+# Kleines Symbol vor dem Namen: Woher kommt die Stimme?
+SPEAKER_ICONS = {"Funk": "radio", "Handy": "phone", "Lautsprecher": "speaker",
+                 "Hollis": "speaker"}
 CHARS_PER_SECOND = 70
 MAX_LINES = 4
 
@@ -83,10 +91,14 @@ class DialogBox:
         rect = self.RECT
         draw_panel(surface, rect, alpha=235)
         if speaker:
-            name_color = COLOR_GOLD if speaker == "Du" else COLOR_ACCENT
-            tab = pygame.Rect(rect.x + 6, rect.y - 6, text_width(speaker) + 10, 12)
+            name_color = SPEAKER_COLORS.get(speaker, COLOR_ACCENT)
+            icon = SPEAKER_ICONS.get(speaker)
+            icon_width = 9 if icon else 0
+            tab = pygame.Rect(rect.x + 6, rect.y - 6, text_width(speaker) + 10 + icon_width, 12)
             draw_panel(surface, tab, alpha=255)
-            draw_text(surface, speaker, tab.x + 5, tab.y + 2, name_color)
+            if icon:
+                draw_icon(surface, icon, tab.x + 4, tab.y + 2, name_color)
+            draw_text(surface, speaker, tab.x + 5 + icon_width, tab.y + 2, name_color)
 
         remaining = int(self.chars)
         y = rect.y + 8
@@ -99,3 +111,18 @@ class DialogBox:
         if self.chars >= self._page_length() and int(time * 3) % 2 == 0:
             x, y = rect.right - 10, rect.bottom - 8
             pygame.draw.polygon(surface, COLOR_TEXT_DIM, [(x, y), (x + 5, y), (x + 2, y + 3)])
+
+
+def draw_icon(surface, icon, x, y, color):
+    """Winziges Symbol (7x8 Pixel) für die Herkunft einer Stimme."""
+    if icon == "phone":
+        pygame.draw.rect(surface, color, (x + 1, y, 5, 8), 1)
+        surface.fill(color, (x + 3, y + 6, 1, 1))
+    elif icon == "radio":
+        surface.fill(color, (x + 3, y, 1, 4))           # Antenne
+        pygame.draw.rect(surface, color, (x, y + 3, 7, 5), 1)
+        surface.fill(color, (x + 2, y + 5, 1, 1))
+    elif icon == "speaker":
+        surface.fill(color, (x, y + 2, 2, 4))
+        pygame.draw.polygon(surface, color, [(x + 2, y + 2), (x + 5, y), (x + 5, y + 7),
+                                             (x + 2, y + 5)])

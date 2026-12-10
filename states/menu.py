@@ -1,5 +1,10 @@
 """
-Hauptmenü: Neues Spiel, Fortsetzen, Steuerung, Beenden.
+Hauptmenü: Neues Spiel, Fortsetzen, Level wählen, Steuerung, Beenden.
+
+"Level wählen" erscheint, sobald man mindestens Ebene 2 erreicht hat. Dann kann
+man jede bereits erreichte Ebene direkt starten (zum Üben oder um ein anderes
+Ende anzuschauen). Solche Durchgänge zählen nicht für die Bestzeit. Achtung:
+Der Spielstand wird dabei neu begonnen, gefundene Geheimakten gehen also verloren.
 """
 import math
 
@@ -7,12 +12,14 @@ import pygame
 
 import assets_gen
 import audio
-from savegame import load_game, save_exists
+import dossiers
+from level import read_level_info
+from savegame import format_time, load_game, save_exists
 from settings import (COLOR_ACCENT, COLOR_ALIEN, COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM, HEIGHT,
                       IS_WEB, KEYS_CONFIRM, KEYS_DOWN, KEYS_PAUSE, KEYS_UP, LEVEL_FILES, WIDTH)
 from states.base import State
 from ui.pixel_font import draw_text
-from ui.widgets import draw_controls
+from ui.widgets import draw_controls, draw_panel
 
 
 class MenuState(State):
@@ -24,11 +31,15 @@ class MenuState(State):
         self.options = ["Neues Spiel"]
         if save_exists():
             self.options.append("Fortsetzen")
+        if game.records.levels_reached > 1:
+            self.options.append("Level wählen")
         self.options.append("Steuerung")
         if not IS_WEB:   # im Browser schließt man einfach den Tab
             self.options.append("Beenden")
         self.index = 1 if "Fortsetzen" in self.options else 0
         self.show_controls = False
+        self.level_select = None   # None oder Index der gewählten Ebene im Untermenü
+        self.levels = [read_level_info(name) for name in LEVEL_FILES]
         self.time = 0.0
         self.message = ""
 
@@ -42,6 +53,9 @@ class MenuState(State):
         if self.show_controls:
             if event.key in KEYS_CONFIRM or event.key in KEYS_PAUSE:
                 self.show_controls = False
+            return
+        if self.level_select is not None:
+            self._handle_level_select(event)
             return
         if event.key in KEYS_UP:
             self.index = (self.index - 1) % len(self.options)
@@ -74,10 +88,63 @@ class MenuState(State):
                 self.game.change_state(EndingState(self.game))
             else:
                 self.game.change_state(PlayState(self.game))
+        elif option == "Level wählen":
+            self.level_select = 0
         elif option == "Steuerung":
             self.show_controls = True
         elif option == "Beenden":
             self.game.quit()
+
+    # ------------------------------------------------------------------
+    # Level-Auswahl
+    # ------------------------------------------------------------------
+    def _handle_level_select(self, event):
+        if event.key in KEYS_PAUSE:
+            self.level_select = None
+        elif event.key in KEYS_UP:
+            self.level_select = (self.level_select - 1) % len(self.levels)
+            audio.play("menu_move")
+        elif event.key in KEYS_DOWN:
+            self.level_select = (self.level_select + 1) % len(self.levels)
+            audio.play("menu_move")
+        elif event.key in KEYS_CONFIRM:
+            if self.level_select >= self.game.records.levels_reached:
+                audio.play("wrong")
+                return
+            audio.play("menu_select")
+            self.start_level(self.level_select)
+
+    def start_level(self, index):
+        """Startet eine Ebene direkt, mit der Ausrüstung aus dem "start"-Block."""
+        from states.play import PlayState
+        data = self.game.data
+        data.reset()
+        data.level_index = index
+        data.practice = True
+        start = self.levels[index]["start"]
+        for item_id in start.get("items", []):
+            data.inventory.add(item_id)
+        for flag in start.get("flags", []):
+            data.set_flag(flag)
+        self.game.change_state(PlayState(self.game))
+
+    def _draw_level_select(self, surface):
+        panel = pygame.Rect(30, 96, WIDTH - 60, 126)
+        draw_panel(surface, panel)
+        draw_text(surface, "LEVEL WÄHLEN", panel.centerx, panel.y + 7, COLOR_ACCENT,
+                  align="center")
+        y = panel.y + 24
+        for i, info in enumerate(self.levels):
+            reached = i < self.game.records.levels_reached
+            selected = i == self.level_select
+            color = COLOR_GOLD if selected else (COLOR_TEXT if reached else COLOR_TEXT_DIM)
+            name = f"{info['title']}: {info['subtitle']}" if reached else f"{info['title']}: ???"
+            draw_text(surface, ("> " if selected else "  ") + name, panel.x + 10, y, color)
+            y += 16
+        draw_text(surface, "Achtung: überschreibt den Spielstand. Keine Bestzeit.",
+                  panel.centerx, panel.bottom - 28, COLOR_TEXT_DIM, align="center")
+        draw_text(surface, "E: starten   ESC: zurück", panel.centerx, panel.bottom - 15,
+                  COLOR_TEXT_DIM, align="center")
 
     def update(self, dt):
         self.time += dt
@@ -98,6 +165,9 @@ class MenuState(State):
         if self.show_controls:
             draw_controls(surface, (40, 78, WIDTH - 80, 158))
             return
+        if self.level_select is not None:
+            self._draw_level_select(surface)
+            return
 
         y = 116
         for i, option in enumerate(self.options):
@@ -108,8 +178,22 @@ class MenuState(State):
             y += 16
         if self.message:
             draw_text(surface, self.message, WIDTH // 2, y + 4, COLOR_ACCENT, align="center")
+        self._draw_records(surface)
         draw_text(surface, "Schulprojekt - alle Ereignisse sind frei erfunden.", WIDTH // 2,
                   HEIGHT - 14, (110, 100, 110), align="center")
+
+    def _draw_records(self, surface):
+        """Rekorde unten im Menü, sobald man das Spiel einmal beendet hat."""
+        from states.ending import ENDINGS
+        records = self.game.records
+        if not records.endings_seen:
+            return
+        parts = [f"Enden: {len(records.endings_seen)}/{len(ENDINGS)}"]
+        if records.best_time is not None:
+            parts.append("Bestzeit: " + format_time(records.best_time))
+        parts.append(f"Akten: {records.max_secrets}/{dossiers.total()}")
+        draw_text(surface, "   ".join(parts), WIDTH // 2, HEIGHT - 28, COLOR_GOLD,
+                  align="center")
 
     def _draw_saucer(self, surface):
         """Kleine Untertasse, die ab und zu über den Himmel fliegt."""

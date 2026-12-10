@@ -16,7 +16,7 @@ import random
 
 import pygame
 
-from settings import HEIGHT, PLATFORM_TILES, SOLID_TILES, TILE, WIDTH
+from settings import HEIGHT, LADDER_TILES, PLATFORM_TILES, SOLID_TILES, TILE, WIDTH
 from pixel_tools import (LED_GREEN, LED_RED, METAL, METAL_D, METAL_L, OLIVE, OLIVE_D, OLIVE_L,
                          OUT, PAPER, PAPER_D, RED, RED_L, WOOD, WOOD_D, WOOD_L, YELLOW, Sprite,
                          darken, fill_rect, from_strings, lerp_color, new_surface, put_pixel)
@@ -135,7 +135,7 @@ def render_tiles(grid, theme_name, seed=1, slime=0.0, wet=False):
     for ty in range(rows):
         for tx in range(cols):
             char = grid[ty][tx]
-            indoor_platform = char in PLATFORM_TILES and any(
+            indoor_platform = char in PLATFORM_TILES + LADDER_TILES and any(
                 0 <= tx + dx < cols and 0 <= ty + dy < rows and grid[ty + dy][tx + dx] == "w"
                 for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)))
             if char == "w" or indoor_platform:
@@ -163,6 +163,12 @@ def render_tiles(grid, theme_name, seed=1, slime=0.0, wet=False):
                 _draw_fence_tile(tiles, glow, x, y, top_of_fence)
             elif char == "-":
                 _draw_platform(tiles, x, y, rng)
+            elif char in LADDER_TILES:
+                top_of_ladder = ty == 0 or grid[ty - 1][tx] not in LADDER_TILES
+                if theme_name == "alien":
+                    _draw_vine_ladder(tiles, glow, x, y, top_of_ladder, theme)
+                else:
+                    _draw_ladder(tiles, glow, x, y, top_of_ladder)
 
     # 3. Durchgang: Moos, Schleim und Nässe an Kanten, Pflanzen auf Kanten
     for ty in range(rows):
@@ -419,6 +425,41 @@ def _draw_platform(surf, x, y, rng):
     surf.set_at((x + 13, y + 2), WOOD_D)
     if rng.random() < 0.5:
         surf.fill(WOOD_D, (x + rng.randint(4, 10), y + 2, 3, 1))
+
+
+def _draw_ladder(surf, glow, x, y, top_of_ladder):
+    """Metallleiter: zwei Holme und Sprossen. Oben ein gelb-schwarzer Warnstreifen,
+    der leicht leuchtet, damit man Leitern auch im Dunkeln findet."""
+    for rail_x in (x + 3, x + 11):
+        surf.fill(METAL_D, (rail_x, y, 2, TILE))
+        surf.fill(METAL_L, (rail_x, y, 1, TILE))
+    for rung_y in range(y + 2, y + TILE, 4):
+        surf.fill(METAL, (x + 5, rung_y, 6, 1))
+        surf.fill(METAL_D, (x + 5, rung_y + 1, 6, 1))
+    if top_of_ladder:
+        for i in range(10):
+            color = YELLOW if (i // 2) % 2 == 0 else OUT
+            surf.set_at((x + 3 + i, y), color)
+            if color == YELLOW:
+                glow.set_at((x + 3 + i, y), (150, 120, 40))
+
+
+def _draw_vine_ladder(surf, glow, x, y, top_of_ladder, theme):
+    """Level 4: Statt einer Metallleiter wachsen hier zwei dicke Ranken mit Knoten."""
+    dark, light = (100, 46, 86), (176, 96, 146)
+    for row in range(TILE):
+        wave = round(math.sin((y + row) * 0.35))
+        for base in (x + 4, x + 11):
+            surf.fill(dark, (base + wave, y + row, 2, 1))
+            surf.set_at((base + wave, y + row), light)
+    for knot_y in range(y + 3, y + TILE, 6):   # Querranken zum Festhalten
+        surf.fill(dark, (x + 5, knot_y, 7, 2))
+        surf.fill(light, (x + 6, knot_y, 5, 1))
+        glow.set_at((x + 8, knot_y + 1), theme["glow"])
+    if top_of_ladder:
+        for gx in (x + 4, x + 12):
+            surf.set_at((gx, y), theme["glow"])
+            glow.set_at((gx, y), theme["glow"])
 
 
 def _draw_moss(surf, x, bottom, rng, theme):
@@ -775,6 +816,11 @@ _PLAYER_LEGS = {
              "..kbbk..kbbk....", "..kkk...kkk.....", "................"],
     "fall": ["....kjjjjjjk....", "....kjjJjjjk....", "....kjjk.kjjk...", "...kjjk...kjjk..",
              "...kJJk...kJJk..", "...kbbbk..kbbbk.", "...kkkkk..kkkkk."],
+    # Klettern: abwechselnd ein Bein hochgezogen
+    "climb_a": ["....kjjjjjjk....", "....kjjJjjjk....", "....kjjkkjjk....", "....kjjk.kbk....",
+                "....kJJk.kkk....", "....kbbk........", "....kkkk........"],
+    "climb_b": ["....kjjjjjjk....", "....kjjJjjjk....", "....kjjkkjjk....", "....kbk.kjjk....",
+                "....kkk.kJJk....", "........kbbk....", "........kkkk...."],
 }
 
 
@@ -794,7 +840,77 @@ def make_player_frames():
         "run": [frame("run_a"), frame("run_b"), frame("run_c"), frame("run_b")],
         "jump": [frame("jump")],
         "fall": [frame("fall")],
+        "climb": [frame("climb_a"), frame("climb_b")],
     }
+
+
+# ===========================================================================
+# WACHE (Soldat mit Mütze und Taschenlampe) und DROHNEN
+# ===========================================================================
+_GUARD_PALETTE = {
+    "k": (16, 14, 18), "c": (34, 40, 52), "C": (62, 72, 92), "s": (206, 160, 128),
+    "e": (20, 14, 20), "u": (66, 78, 52), "U": (92, 106, 70), "v": (48, 58, 38),
+    "b": (36, 28, 24), "f": (172, 172, 184), "y": (255, 236, 140),
+}
+
+_GUARD_TOP = [
+    "................",
+    ".....kkkkk......",
+    "....kcccCck.....",
+    "....kccccckkk...",
+    "....ksssssek....",
+    "....kssssssk....",
+    ".....kssssk.....",
+    "....kuuuuuuk....",
+    "...kuUuuuuuuk...",
+    "...kuUuuuuukfy..",
+    "...kuUuuuuukk...",
+    "...kuuuuuuuk....",
+    "....kbbbbbbk....",
+]
+
+
+def make_guard_frames():
+    """Bilder der Wache (16x20, Blick nach rechts): "idle" und "walk".
+
+    Die Beine werden von der Spielerfigur übernommen, nur in Uniform-Farben.
+    """
+    def legs(name):
+        return [row.replace("j", "u").replace("J", "v") for row in _PLAYER_LEGS[name]]
+
+    def frame(name):
+        return from_strings(_GUARD_TOP + legs(name), _GUARD_PALETTE)
+
+    return {"idle": [frame("idle")],
+            "walk": [frame("run_a"), frame("run_b"), frame("run_c"), frame("run_b")]}
+
+
+def _drone(alien=False):
+    """Schwebende Überwachungsdrohne (bzw. in Ebene 4: ein schwebendes Alien-Auge)."""
+    s = new_surface(18, 10)
+    glow = new_surface(18, 10)
+    if alien:
+        pygame.draw.ellipse(s, OUT, (3, 0, 12, 10))
+        pygame.draw.ellipse(s, (90, 40, 80), (4, 1, 10, 8))
+        pygame.draw.ellipse(s, (220, 200, 160), (6, 2, 6, 6))
+        fill_rect(s, (40, 10, 30), 8, 3, 2, 4)            # Pupille
+        for tx in (2, 15):                               # Fühler
+            fill_rect(s, (90, 40, 80), tx, 4, 1, 5)
+        put_pixel(glow, (200, 90, 255), 8, 2)
+        put_pixel(glow, (200, 90, 255), 9, 2)
+    else:
+        fill_rect(s, METAL_D, 0, 1, 18, 2)               # Rotorarme
+        for rx in (0, 14):
+            fill_rect(s, METAL_L, rx, 0, 4, 1)           # Rotoren
+        fill_rect(s, OUT, 4, 2, 10, 7)
+        fill_rect(s, METAL, 5, 3, 8, 5)
+        fill_rect(s, METAL_L, 5, 3, 8, 1)
+        fill_rect(s, OUT, 7, 8, 4, 2)                    # Kamera
+        put_pixel(s, LED_RED, 8, 9)
+        put_pixel(glow, LED_RED, 8, 9)
+        put_pixel(glow, LED_RED, 9, 9)
+        put_pixel(glow, (255, 120, 90), 12, 4)
+    return Sprite(s, glow)
 
 
 # ===========================================================================
@@ -1202,6 +1318,60 @@ def _crate(label="", opened=False):
     return Sprite(s)
 
 
+def _pushcrate():
+    """Schwere Kiste zum Schieben: dunkles Holz, Metallecken, gelbe Warnstreifen."""
+    s = new_surface(16, 16)
+    glow = new_surface(16, 16)
+    fill_rect(s, OUT, 0, 0, 16, 16)
+    fill_rect(s, WOOD_D, 1, 1, 14, 14)
+    fill_rect(s, WOOD, 2, 2, 12, 12)
+    fill_rect(s, WOOD_L, 2, 2, 12, 1)
+    for i in range(12):   # Diagonalstrebe
+        put_pixel(s, WOOD_D, 2 + i, 13 - i)
+    for x, y in ((1, 1), (12, 1), (1, 12), (12, 12)):
+        fill_rect(s, METAL, x, y, 3, 3)
+        put_pixel(s, METAL_L, x + 1, y + 1)
+    for i in range(10):   # Warnstreifen oben
+        color = YELLOW if (i // 2) % 2 == 0 else OUT
+        put_pixel(s, color, 3 + i, 4)
+        if color == YELLOW:
+            put_pixel(glow, (110, 90, 30), 3 + i, 4)
+    return Sprite(s, glow)
+
+
+def _pushcrate_alien():
+    """Level 4: ein schwerer, verhärteter Eiersack statt einer Holzkiste."""
+    s = new_surface(16, 16)
+    glow = new_surface(16, 16)
+    pygame.draw.rect(s, OUT, (0, 0, 16, 16), border_radius=4)
+    pygame.draw.rect(s, (88, 40, 70), (1, 1, 14, 14), border_radius=4)
+    pygame.draw.rect(s, (122, 60, 96), (2, 2, 12, 5), border_radius=3)
+    for vx, vy in ((4, 9), (8, 6), (11, 10), (6, 12)):   # leuchtende Adern
+        put_pixel(s, (180, 110, 255), vx, vy)
+        put_pixel(glow, (150, 90, 230), vx, vy)
+    return Sprite(s, glow)
+
+
+def _secret_file(opened=False):
+    """Geheimakte: beiger Aktenordner mit rotem Stempel und goldenem Leuchtrand."""
+    s = new_surface(14, 11)
+    glow = new_surface(14, 11)
+    fill_rect(s, OUT, 0, 1, 14, 10)
+    fill_rect(s, (196, 160, 96), 1, 2, 12, 8)          # Ordner
+    fill_rect(s, (170, 134, 76), 1, 1, 5, 2)           # Reiter
+    if opened:
+        fill_rect(s, PAPER, 2, 3, 10, 5)               # aufgeschlagen: Papier sichtbar
+        for y in (4, 6):
+            fill_rect(s, PAPER_D, 3, y, 8, 1)
+    else:
+        fill_rect(s, RED, 3, 5, 8, 3)                  # Stempel "GEHEIM"
+        fill_rect(s, RED_L, 4, 6, 6, 1)
+        for x in range(1, 13):                         # goldener Rand leuchtet
+            put_pixel(glow, (200, 160, 60), x, 1 if x < 6 else 2)
+        put_pixel(glow, (255, 90, 60), 7, 6)
+    return Sprite(s, glow)
+
+
 def _crate_open(label=""):
     return _crate(label, opened=True)
 
@@ -1447,6 +1617,12 @@ _BUILDERS = {
     "locker_open": lambda: _locker(open_door=True),
     "crate": _crate,
     "crate_open": _crate_open,
+    "pushcrate": _pushcrate,
+    "secret_file": _secret_file,
+    "secret_file_open": lambda: _secret_file(opened=True),
+    "pushcrate_alien": _pushcrate_alien,
+    "drone": _drone,
+    "drone_alien": lambda: _drone(alien=True),
     "toolbox": _toolbox,
     "toolbox_open": lambda: _toolbox(opened=True),
     "cable_reel": _cable_reel,

@@ -3,6 +3,10 @@
   "title": "EBENE 1",
   "subtitle": "Außengelände - Groom Lake, Nevada",
   "seed": 1947,
+  "start": {
+    "items": [],
+    "flags": []
+  },
   "look": {
     "palette": "desert",
     "darkness": 0.38,
@@ -43,13 +47,13 @@
     "............................................................................F..................###",
     "##..........................................................................F..................###",
     "##..........................................................................F..................###",
-    "##..........................................................................F......BBBBBBBBBBBB###",
-    "##..........................................................................F.......wwwwwwwwww.###",
-    "##.........................................BBBBBBBBBBBBB............................wwwwwwwwww.###",
-    "##..........................................BwwwwwwwwwB.............................wwwwwwwwww####",
-    "###.........................................BwwwwwwwwwB.............................wwwwwwwwww####",
-    "###..........................................wwwwwwwww..............................wwwwwwwwww####",
-    "###.P...........##...........................wwwwwwwww..............................wwwwwwwwww####",
+    "##................................................................--H-......F......BBBBBBBBBBBB###",
+    "##..................................................................H.......F.......wwwwwwwwww.###",
+    "##.........................................BBBBBBBBBBBBBH...........H...............wwwwwwwwww.###",
+    "##..........................................BwwwwwwwwwB.H...........H...............wwwwwwwwww####",
+    "###.........................................BwwwwwwwwwB.H...........H...............wwwwwwwwww####",
+    "###..........................................wwwwwwwww..H...........H...............wwwwwwwwww####",
+    "###.P...........##...........................wwwwwwwww..H...........H...............wwwwwwwwww####",
     "##################################################################################################",
     "##################################################################################################",
     "##################################################################################################"
@@ -414,6 +418,42 @@
       ]
     },
     {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 62,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 69,
+      "y": 11
+    },
+    {
+      "type": "guard",
+      "id": "l1_guard",
+      "x": 72,
+      "y": 11,
+      "patrol": [
+        61,
+        73
+      ],
+      "facing": -1,
+      "look_back": true
+    },
+    {
+      "type": "trigger",
+      "id": "l1_trig_guard",
+      "x": 58,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Mist, eine Wache! Die Taschenlampe leuchtet nur nach vorne.",
+        "Du: Hinter den Kisten sieht sie mich nicht. Und wenn sie sich umdreht... schnell verstecken."
+      ]
+    },
+    {
       "type": "decor",
       "sprite": "floodlight",
       "x": 63,
@@ -446,9 +486,9 @@
     {
       "type": "decor",
       "sprite": "barbed_coil",
-      "x": 67,
+      "x": 64,
       "y": 11,
-      "width": 3
+      "width": 2
     },
     {
       "type": "receptacle",
@@ -562,6 +602,88 @@
         "Das Hangartor steht einen Spalt offen. Du quetschst dich hindurch...",
         "Du: Folge 51, Teil 2: Wir sind drin. Und endlich im Trockenen."
       ]
+    },
+    {
+      "type": "event",
+      "id": "l1_ev_ufo",
+      "x": 13,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.2
+        },
+        {
+          "do": "shadow",
+          "kind": "ufo"
+        },
+        {
+          "do": "wait",
+          "time": 2.4
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Du: Moment. MOMENT! Habt ihr das gesehen?!",
+            "Du: ...Und natürlich war das Mikro gerade aus. Folge 51 fängt ja gut an."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l1_ev_call",
+      "after_flag": "l1_gate_open",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.6
+        },
+        {
+          "do": "call",
+          "caller": "Unbekannt"
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Handy: *Bzzzt*",
+            "Z: Du hast es durchs Tor geschafft. Nicht schlecht für einen Podcaster.",
+            "Du: Wer ist da?",
+            "Z: Ich habe dir die Mail geschickt. Nenn mich Z.",
+            "Z: Im Hangar 18 gibt es einen Lastenaufzug nach unten. Er ist kaputt, aber du findest, was du brauchst.",
+            "Z: Und nimm dich vor Direktor Hollis in Acht. Er hört mehr, als du denkst.",
+            "Du: Hollis? Wer ist-",
+            "Handy: *Klick*",
+            "Du: ...Natürlich. Mysteriöse Anrufer legen immer auf."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "secret",
+      "id": "roswell",
+      "x": 28,
+      "y": 11,
+      "title": "Roswell, Juli 1947",
+      "body": "BEHAUPTUNG:\n1947 stürzte bei Roswell (New Mexico) ein UFO ab. Das Militär barg Trümmer und tote Aliens und vertuscht es bis heute.\n\nFAKT:\nAm 8. Juli 1947 meldete der Flugplatz Roswell eine geborgene \"fliegende Scheibe\", einen Tag später hieß es: Wetterballon. 1994 erklärte die US Air Force, die Trümmer stammten von \"Project Mogul\": geheimen Ballonketten mit Mikrofonen, die sowjetische Atomtests belauschen sollten. Deshalb die Ausrede. Berichte über \"Alien-Leichen\" führte sie auf Crashtest-Puppen aus späteren Fallschirm-Versuchen zurück."
+    },
+    {
+      "type": "secret",
+      "id": "existence",
+      "x": 48,
+      "y": 6,
+      "title": "Die Basis, die es nicht gab",
+      "body": "BEHAUPTUNG:\nDie Regierung leugnet, dass Area 51 überhaupt existiert. Was es offiziell nicht gibt, kann man auch nicht kontrollieren.\n\nFAKT:\nJahrzehntelang wurde die Basis am ausgetrockneten Groom Lake in Nevada tatsächlich verschwiegen. Erst 2013 veröffentlichte die CIA nach einer Anfrage nach dem Informationsfreiheitsgesetz Dokumente, in denen \"Area 51\" offiziell genannt wird. Darin steht: Gegründet wurde sie 1955 als Testgelände für das Spionageflugzeug U-2. Geheim war sie also wirklich - nur nicht wegen Aliens."
+    },
+    {
+      "type": "secret",
+      "id": "u2",
+      "x": 66,
+      "y": 4,
+      "title": "Lichter am Himmel",
+      "body": "BEHAUPTUNG:\nIn den 50er- und 60er-Jahren sahen Piloten und Anwohner über Nevada ständig UFOs. Das beweist, dass dort Raumschiffe fliegen.\n\nFAKT:\nEine CIA-Studie von 1997 kommt zu dem Schluss: Ein großer Teil der UFO-Meldungen aus dieser Zeit ging auf die eigenen Spionageflugzeuge zurück, U-2 und später A-12 \"OXCART\". Die U-2 flog über 18 Kilometer hoch, damals undenkbar. In der Abendsonne glänzte sie silbern, obwohl es unten schon dunkel war. Erklären durfte das niemand - die Flugzeuge waren geheim."
     }
   ]
 }

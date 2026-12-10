@@ -1,6 +1,9 @@
 """
 Kamera: folgt dem Spieler weich und bleibt innerhalb der Levelgrenzen.
+Kann außerdem kurz wackeln (z. B. bei einem Beben in einem Story-Ereignis).
 """
+import random
+
 from settings import HEIGHT, WIDTH
 
 
@@ -12,6 +15,22 @@ class Camera:
         self.level_height = level_height
         self.x = 0.0
         self.y = 0.0
+        self.shake_time = 0.0      # wie lange noch gewackelt wird
+        self.shake_strength = 0
+        self.jitter = (0, 0)       # aktueller Wackel-Versatz (pro Bild neu)
+
+    def shake(self, seconds, strength=3):
+        """Lässt das Bild für einige Sekunden wackeln."""
+        self.shake_time = max(self.shake_time, seconds)
+        self.shake_strength = strength
+
+    def update(self, dt):
+        self.shake_time = max(0.0, self.shake_time - dt)
+        if self.shake_time > 0:
+            power = max(1, round(self.shake_strength * min(1.0, self.shake_time * 2)))
+            self.jitter = (random.randint(-power, power), random.randint(-power, power))
+        else:
+            self.jitter = (0, 0)
 
     def follow(self, rect, facing, dt, snap=False):
         """Bewegt die Kamera Richtung Spieler (etwas Vorausschau in Blickrichtung)."""
@@ -28,5 +47,5 @@ class Camera:
 
     @property
     def offset(self):
-        """Ganzzahliger Versatz (für scharfe Pixel)."""
-        return int(self.x), int(self.y)
+        """Ganzzahliger Versatz (für scharfe Pixel), inklusive Wackeln."""
+        return int(self.x) + self.jitter[0], int(self.y) + self.jitter[1]

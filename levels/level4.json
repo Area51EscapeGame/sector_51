@@ -3,6 +3,12 @@
   "title": "EBENE 4",
   "subtitle": "Sektor 51 - Containment",
   "seed": 51,
+  "start": {
+    "items": [
+      "crowbar"
+    ],
+    "flags": []
+  },
   "look": {
     "palette": "alien",
     "darkness": 0.84,
@@ -30,7 +36,7 @@
       "done": "l4_signal_off"
     },
     {
-      "text": "Berühre den erloschenen Kern"
+      "text": "Triff am Kern deine Entscheidung"
     }
   ],
   "map": [
@@ -41,11 +47,11 @@
     "OO........................................................................................OO",
     "OO........................................................................................OO",
     "OO........................................................................................OO",
-    "OO........................................................................................OO",
-    "OO........................................................................................OO",
-    "OO........................................................................................OO",
-    "OO........................................................................................OO",
-    "OO.P........O......................OO...................O.................................OO",
+    "OOOOOOOOOH................................................................................OO",
+    "OO.......H..............................................................................OOOO",
+    "OO.......H..............................................................................OOOO",
+    "OO.......H..............................................................................OOOO",
+    "OO.P.....H..O......................OO...................O...............................OOOO",
     "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO",
     "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO",
     "OOOOOOOOOOOOOOOOOOOOOOOO..OOO..OOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOOOOOOOO"
@@ -130,6 +136,20 @@
       "x": 16,
       "y": 11,
       "dx": 4
+    },
+    {
+      "type": "drone",
+      "id": "l4_watcher",
+      "x": 22,
+      "y": 11,
+      "patrol": [
+        21,
+        36
+      ],
+      "fly": 4,
+      "style": "alien",
+      "speed": 30,
+      "boost_flag": "l4_alarm"
     },
     {
       "type": "laser",
@@ -327,6 +347,12 @@
       "dx": 4
     },
     {
+      "type": "pushcrate",
+      "sprite": "pushcrate_alien",
+      "x": 86,
+      "y": 11
+    },
+    {
       "type": "puzzle",
       "id": "l4_console",
       "name": "Konsole",
@@ -407,9 +433,155 @@
       "locked_text": [
         "Der Kern pulsiert. Das Summen ist ohrenbetäubend. Anfassen? Lieber nicht, solange er noch sendet."
       ],
-      "exit_text": [
-        "Du legst die Hand auf den Kern. Er ist warm... und dann ganz still."
+      "choice_title": "DER KERN IST STILL. WAS TUST DU?",
+      "choices": [
+        {
+          "id": "shutdown",
+          "text": "Signal endgültig abschalten",
+          "description": "Hand auf den Kern. Kein Summen mehr - die Welt wacht auf.",
+          "exit_text": [
+            "Du legst die Hand auf den Kern. Er ist warm... und dann ganz still."
+          ]
+        },
+        {
+          "id": "broadcast",
+          "text": "Hollis' Angebot: Folge 52 live senden",
+          "description": "Der Kern sendet weiter - über deinen Podcast. Die Welt würde dir zuhören.",
+          "exit_text": [
+            "Du klappst dein Aufnahmegerät auf und hältst das Mikro an den Kern.",
+            "Hollis: Eine kluge Entscheidung.",
+            "Z: ...Nein. Bitte nicht."
+          ],
+          "sound": "static"
+        },
+        {
+          "id": "leave",
+          "text": "Mit Z. gehen und Hilfe holen",
+          "description": "Z.s Schiff wartet in Hangar 18. Das Summen läuft weiter - vorerst.",
+          "exit_text": [
+            "Z: Dann komm mit. Mein Schiff wartet unter einer Plane in Hangar 18. Sie nennen es 'Wetterballon'.",
+            "Du: Natürlich tun sie das."
+          ],
+          "sound": "ufo"
+        },
+        {
+          "id": "truth",
+          "text": "Die ganze Wahrheit",
+          "description": "Abschalten UND alle zwölf Geheimakten mit Quellen veröffentlichen.",
+          "locked_text": "Nur mit allen 12 Geheimakten möglich.",
+          "requires": {
+            "all_secrets": true
+          },
+          "exit_text": [
+            "Du legst eine Hand auf den Kern. Mit der anderen startest du den Upload: zwölf Geheimakten, alle mit Quellen.",
+            "Z: Du willst ihnen nicht nur die Wahrheit sagen. Du willst, dass sie selbst nachprüfen können.",
+            "Du: Genau. Das ist der ganze Unterschied."
+          ]
+        }
       ]
+    },
+    {
+      "type": "event",
+      "id": "l4_ev_hollis",
+      "x": 12,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "actions": [
+        {
+          "do": "sound",
+          "name": "static"
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Aus einem Lautsprecher, halb von der Wand überwuchert, knackt es.",
+            "Hollis: Ich weiß, dass du mich hörst, Podcaster.",
+            "Hollis: Du glaubst, du rettest die Welt. Aber sieh dich um: Die Menschen sind zufrieden. Keine Kriege, die keiner will. Keine Fragen, die wehtun.",
+            "Hollis: Dreh um, und du bekommst alles. Eine eigene Sendung. Millionen Hörer. Du musst nur aufhören, Fragen zu stellen.",
+            "Du: Klingt verlockend. Für jemanden, der keine Fragen stellt."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l4_ev_awake",
+      "after_flag": "l4_cocoon_done",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.5
+        },
+        {
+          "do": "shake",
+          "time": 1.4,
+          "strength": 3
+        },
+        {
+          "do": "wait",
+          "time": 0.6
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Ein tiefes Grollen geht durch die Wände. Die Eier beginnen zu glühen.",
+            "Z: Sie haben gemerkt, dass ich frei bin. Der Wächter wird schneller. Beeil dich!"
+          ]
+        },
+        {
+          "do": "flag",
+          "name": "l4_alarm"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l4_ev_final",
+      "after_flag": "l4_signal_off",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.8
+        },
+        {
+          "do": "sound",
+          "name": "static"
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Hollis: HALT! Wenn du den Kern berührst, gibt es kein Zurück.",
+            "Hollis: Ein letztes Angebot: Schalte ihn nicht ab. Sende das Summen über deinen Podcast. Jeder, der zuhört, wird... zufrieden. Und die Welt gehört dir.",
+            "Z: Hör nicht auf ihn. Aber... es ist deine Entscheidung. Das war es immer.",
+            "Du: Okay. Keine Panik. Das ist nur die wichtigste Entscheidung der Menschheitsgeschichte."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "secret",
+      "id": "moon",
+      "x": 3,
+      "y": 6,
+      "title": "Die Mondlandung",
+      "body": "BEHAUPTUNG:\nDie Mondlandung 1969 war gefälscht. Gedreht wurde sie in einer Wüste - manche sagen: in Area 51.\n\nFAKT:\nDie Apollo-Astronauten ließen Spiegel auf dem Mond zurück. Sternwarten schicken bis heute Laserstrahlen dorthin und messen die Reflexion. Eine Raumsonde der NASA fotografierte ab 2009 die Landestellen, mit Geräten und Fußspuren. Die Missionen brachten 382 kg Mondgestein mit, das Forscher weltweit untersucht haben. Und die Sowjetunion hätte eine Fälschung im Wettlauf ins All sofort bloßgestellt."
+    },
+    {
+      "type": "secret",
+      "id": "why",
+      "x": 27,
+      "y": 11,
+      "title": "Warum glauben wir das?",
+      "body": "BEHAUPTUNG:\nWer der Theorie nicht glaubt, ist entweder naiv oder Teil der Vertuschung.\n\nFAKT:\nVerschwörungstheorien geben einfache Antworten auf komplizierte Fragen. Unser Gehirn hilft dabei: Es sieht Muster, auch wo Zufall ist, und merkt sich lieber, was zur eigenen Meinung passt (Bestätigungsfehler). Echte Geheimprojekte wie die U-2 machen Misstrauen verständlich. Gefährlich wird es, wenn jeder Gegenbeweis als \"Teil der Vertuschung\" gilt - dann kann man die Theorie gar nicht mehr überprüfen. Gute Frage: Was müsste passieren, damit ich meine Meinung ändere?"
+    },
+    {
+      "type": "secret",
+      "id": "truth",
+      "x": 89,
+      "y": 7,
+      "title": "Was dort wirklich passiert",
+      "body": "BEHAUPTUNG:\nIn Area 51 bauen Forscher die Technik abgestürzter UFOs nach.\n\nFAKT:\nDie Basis existiert und ist bis heute streng gesperrt. Private Sicherheitsleute bewachen die Grenze, Mitarbeiter fliegen mit unauffälligen Flugzeugen aus Las Vegas ein. Belegt ist, dass dort geheime Flugzeuge getestet wurden: die U-2, die A-12 und Tarnkappen-Prototypen wie \"Have Blue\", der Vorläufer des Tarnkappenflugzeugs F-117. Die Geheimhaltung erklärt sich durch Militärtechnik. Für Aliens gibt es keinen einzigen Beleg."
     }
   ]
 }

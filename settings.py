@@ -24,9 +24,11 @@ TILE = 16            # Kantenlänge eines Tiles in Pixeln
 # Zeichen in den Level-Karten (levels/*.json)
 #   '#' = Fels   'B' = Metall/Beton   'O' = organische Wand   'F' = feste Zaunsäule
 #   '-' = Holzplattform (von unten durchspringbar)
+#   'H' = Leiter (mit W/S bzw. Pfeil hoch/runter klettern, oben kann man stehen)
 #   'w' = Rückwand (nur Deko)   '.' = Luft   'P' = Startpunkt des Spielers
 SOLID_TILES = "#BOF"
 PLATFORM_TILES = "-"
+LADDER_TILES = "H"
 
 # ---------------------------------------------------------------------------
 # Pfade
@@ -35,6 +37,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LEVEL_DIR = os.path.join(BASE_DIR, "levels")
 SAVE_FILE = os.path.join(BASE_DIR, "savegame.json")
 OPTIONS_FILE = os.path.join(BASE_DIR, "options.json")   # Lautstärke usw.
+RECORDS_FILE = os.path.join(BASE_DIR, "records.json")   # Bestzeit, Enden, ...
 
 # Reihenfolge der Level. Neue Level werden einfach hier ergänzt.
 LEVEL_FILES = ["level1.json", "level2.json", "level3.json", "level4.json"]
@@ -52,6 +55,8 @@ JUMP_CUT = 0.45          # Taste früh loslassen = kleinerer Sprung
 COYOTE_TIME = 0.10       # kurz nach dem Verlassen einer Kante darf man noch springen
 JUMP_BUFFER = 0.12       # Sprungtaste kurz vor der Landung wird "gemerkt"
 INTERACT_DISTANCE = 14   # Reichweite für Interaktionen (E)
+CLIMB_SPEED = 70.0       # Klettergeschwindigkeit an Leitern
+PUSH_SPEED = 38.0        # Laufgeschwindigkeit beim Schieben einer Kiste
 
 # ---------------------------------------------------------------------------
 # Tastenbelegung

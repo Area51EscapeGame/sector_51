@@ -7,6 +7,7 @@ import math
 import pygame
 
 import assets_gen
+import dossiers
 from settings import COLOR_GOLD, COLOR_TEXT, COLOR_TEXT_DIM, HEIGHT, WIDTH
 from ui.pixel_font import draw_text, text_width
 from ui.widgets import draw_panel
@@ -34,6 +35,7 @@ class HUD:
         if show_items:
             self._draw_items(surface, play.data.inventory)
             self._draw_journal_icon(surface, play.data.journal)
+            self._draw_secret_counter(surface, play.data)
         if play.focus is not None and not play.dialog.active:
             self._draw_prompt(surface, play)
         self._draw_toasts(surface)
@@ -70,6 +72,19 @@ class HUD:
         for line in (3, 5, 7):
             pygame.draw.line(surface, (110, 110, 150), (x + 4, y + line), (x + 8, y + line))
         draw_text(surface, f"[J] {len(journal)}", x + 16, y + 2, COLOR_TEXT_DIM)
+
+    @staticmethod
+    def _draw_secret_counter(surface, data):
+        """Kleiner Aktenordner mit "gefunden/gesamt", sobald man eine Akte hat."""
+        found = dossiers.found_count(data)
+        if not found:
+            return
+        x, y = 6, HEIGHT - 34
+        pygame.draw.rect(surface, (20, 14, 20), (x - 1, y - 1, 14, 12))
+        pygame.draw.rect(surface, (196, 160, 96), (x, y + 1, 12, 9))
+        pygame.draw.rect(surface, (170, 134, 76), (x, y, 5, 2))
+        pygame.draw.rect(surface, (176, 42, 38), (x + 3, y + 4, 6, 3))
+        draw_text(surface, f"{found}/{dossiers.total()}", x + 16, y + 1, COLOR_GOLD)
 
     @staticmethod
     def _draw_prompt(surface, play):

@@ -3,6 +3,10 @@
   "title": "EBENE 2",
   "subtitle": "Hangar 18",
   "seed": 18,
+  "start": {
+    "items": [],
+    "flags": []
+  },
   "look": {
     "palette": "hangar",
     "darkness": 0.56,
@@ -42,14 +46,14 @@
     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
     "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
     "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww----wwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwwwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwwwBB",
-    "BBwPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww----------------HBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwHBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwHBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwHBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwHBwwwwwwww----wwwwwwwwwwwwwwwwwBBBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwHBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwww---wwwwwwwwwwwwwwwwwHwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwBBBB",
+    "BBwPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwHwwwwwwwwBBwwBBwwwwwwwwwwwwwwwwBBBB",
     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..BB..BB..BBBBBBBBBBBBBBBBBB",
     "##########################################################..##..##..##################",
     "##########################################################..##..##..##################"
@@ -451,6 +455,31 @@
       ]
     },
     {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 24,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 35,
+      "y": 11
+    },
+    {
+      "type": "guard",
+      "id": "l2_guard",
+      "x": 30,
+      "y": 11,
+      "patrol": [
+        23,
+        40
+      ],
+      "facing": 1,
+      "look_back": true,
+      "boost_flag": "l2_alarm"
+    },
+    {
       "type": "torch",
       "style": "pedestal",
       "x": 27,
@@ -632,7 +661,7 @@
       "type": "torch",
       "style": "torch",
       "x": 61,
-      "y": 8,
+      "y": 7,
       "dx": 5
     },
     {
@@ -659,6 +688,11 @@
       "x": 71,
       "y": 11,
       "dx": 4
+    },
+    {
+      "type": "pushcrate",
+      "x": 72,
+      "y": 11
     },
     {
       "type": "container",
@@ -791,9 +825,109 @@
     {
       "type": "torch",
       "style": "barrel",
-      "x": 82,
-      "y": 11,
+      "x": 83,
+      "y": 7,
       "dx": 4
+    },
+    {
+      "type": "event",
+      "id": "l2_ev_hollis",
+      "x": 18,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "actions": [
+        {
+          "do": "announce",
+          "lines": [
+            "Lautsprecher: *Gong* Achtung, Hangar 18. Hier spricht Direktor Hollis.",
+            "Hollis: Die Bewegungsmelder an Tor 3 haben angeschlagen. Vermutlich wieder ein Waschbär.",
+            "Hollis: Wachposten 2: Augen offen halten. Und hören Sie auf, die Kekse aus dem Jeep zu essen.",
+            "Du: Wachposten 2. Das ist dann wohl der mit der Taschenlampe."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l2_ev_alarm",
+      "after_flag": "l2_radio_heard",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.5
+        },
+        {
+          "do": "alarm",
+          "time": 4.0
+        },
+        {
+          "do": "announce",
+          "lines": [
+            "Hollis: Unerlaubter Funkverkehr auf der Lagerfrequenz!",
+            "Hollis: Wachposten 2: Rundgang beschleunigen. SOFORT!"
+          ]
+        },
+        {
+          "do": "flag",
+          "name": "l2_alarm"
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Du: Uff. Der Wachmann läuft jetzt deutlich schneller. Danke auch, Lager."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l2_ev_z",
+      "after_flag": "l2_crowbar_done",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 0.6
+        },
+        {
+          "do": "sound",
+          "name": "static"
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Funk: ...rrrk... Hier ist nicht das Lager. Hier ist Z.",
+            "Z: Unter dir liegt die Labor-Ebene. Dort ist vorhin der Strom ausgefallen. Das... war ich. Tut mir leid.",
+            "Z: Ohne Strom sehen ihre Kameras schlecht. Aber die Tür nach unten braucht Strom. Du wirst ihn wieder einschalten müssen.",
+            "Du: Hast du eigentlich auch mal einen Plan ohne Haken?",
+            "Funk: ...rrrk..."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "secret",
+      "id": "hangar18",
+      "x": 47,
+      "y": 3,
+      "title": "Hangar 18",
+      "body": "BEHAUPTUNG:\nIn einem Hangar 18 lagern die Trümmer und Leichen aus Roswell, gut versteckt vor der Öffentlichkeit.\n\nFAKT:\nDie Legende spielt eigentlich nicht in Area 51, sondern auf der Wright-Patterson Air Force Base in Ohio. Belege für einen solchen Raum gibt es nicht. Berühmt wurde das Gerücht durch Erzählungen in UFO-Büchern und 1980 durch den Kinofilm \"Hangar 18\". Echt ist nur: Auf Wright-Patterson saß tatsächlich die Air-Force-Abteilung, die UFO-Meldungen sammelte (siehe Akte \"Projekt Blue Book\")."
+    },
+    {
+      "type": "secret",
+      "id": "bluebook",
+      "x": 62,
+      "y": 7,
+      "title": "Projekt Blue Book",
+      "body": "BEHAUPTUNG:\nDie Air Force hat tausende UFO-Fälle untersucht und nicht erklären können. Die ungelösten Fälle beweisen Besuch aus dem All.\n\nFAKT:\nVon 1952 bis 1969 sammelte die US Air Force im \"Project Blue Book\" 12.618 UFO-Meldungen. 701 davon blieben \"unidentifiziert\". Das heißt aber nur: Die Angaben reichten nicht für eine sichere Erklärung - zum Beispiel, weil Zeugen sich ungenau erinnerten. Das Projekt wurde 1969 beendet: Man fand keine Hinweise auf eine Gefahr oder auf außerirdische Technik."
+    },
+    {
+      "type": "secret",
+      "id": "storm",
+      "x": 82,
+      "y": 7,
+      "title": "Storm Area 51",
+      "body": "BEHAUPTUNG:\nIm September 2019 stürmen Millionen Menschen die Area 51 und befreien die Aliens. \"They can't stop all of us!\"\n\nFAKT:\nIm Juni 2019 legte ein Student als Witz eine Facebook-Veranstaltung an: \"Storm Area 51\" am 20. September. Über zwei Millionen klickten \"Ich nehme teil\". Gekommen sind nur einige tausend - und die meisten feierten auf Festivals in kleinen Wüstenorten in der Nähe. Am Zaun selbst blieb es fast ruhig. Das Internet glaubt gerne gemeinsam. Hingehen ist dann etwas anderes."
     }
   ]
 }

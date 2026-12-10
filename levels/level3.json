@@ -3,6 +3,12 @@
   "title": "EBENE 3",
   "subtitle": "Labor-Ebene - Stromausfall",
   "seed": 115,
+  "start": {
+    "items": [
+      "crowbar"
+    ],
+    "flags": []
+  },
   "look": {
     "palette": "lab",
     "darkness": 0.72,
@@ -41,11 +47,11 @@
     "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
     "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
     "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwwwwwwwwwwBB",
-    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
-    "BBwwPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwwwwwwwwwwBB",
+    "BBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwHBBBBBBBBBB",
+    "BBBBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwHwwwwwwwwBB",
+    "BBBBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBwwwwwwwwwHwwwwwwwwBB",
+    "BBBBwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwHwwwwwwwwBB",
+    "BBBBPwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwBBwwwwwwwwwwwwwwwwwwHwwwwwwwwBB",
     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..BB..BBBBBBBBBBBBBBBBBBBBBBBBBBB",
     "###############################################################..##..###########################",
     "###############################################################..##..###########################"
@@ -445,6 +451,11 @@
       }
     },
     {
+      "type": "pushcrate",
+      "x": 11,
+      "y": 11
+    },
+    {
       "type": "checkpoint",
       "id": "l3_cp_office",
       "sprite": "checkpoint",
@@ -651,8 +662,20 @@
       "w": 1,
       "h": 3,
       "text": [
-        "Du: Der Wartungsgang. Der Boden ist teilweise eingebrochen. Und es tropft Schleim von der Decke."
+        "Du: Der Wartungsgang. Der Boden ist teilweise eingebrochen. Und es tropft Schleim von der Decke.",
+        "Du: Und da oben surrt eine Drohne. Ihr Licht zeigt nach unten. Nur nicht drunter stehen bleiben."
       ]
+    },
+    {
+      "type": "drone",
+      "id": "l3_drone",
+      "x": 66,
+      "y": 11,
+      "patrol": [
+        61,
+        70
+      ],
+      "fly": 4
     },
     {
       "type": "laser",
@@ -728,6 +751,27 @@
     },
     {
       "type": "note",
+      "id": "l3_personnel",
+      "name": "Aktenschrank",
+      "sprite": "file_cabinet",
+      "x": 83,
+      "y": 11,
+      "document": {
+        "title": "PERSONALAKTE - DIR. R. HOLLIS",
+        "body": "Name: Richard Hollis\nIm Dienst seit: 1952\nGeburtsjahr: 1921\n\nVermerk 1987: Sieht keinen Tag älter aus als 1952. Betriebsarzt ratlos.\nVermerk 2003: Hat dem Programm SUMMEN zugestimmt. Hört das Signal nicht mehr - er sendet es mit.\n\nAnlage: Gast Nr. 1 (\"Zeta\") lehnte den Handel von 1947 ab und wollte die Menschen warnen. Seitdem in Verwahrung: Ebene B4, Kokon 7."
+      },
+      "text": [
+        "Du: Hollis ist seit 1952 Direktor. Und kein bisschen gealtert.",
+        "Du: Und Z. ... ist einer von IHNEN. Einer, der Nein gesagt hat."
+      ],
+      "journal": {
+        "title": "Personalakte Hollis",
+        "text": "Direktor Hollis arbeitet für die 'Gäste' und sendet das Summen mit. Z. ('Zeta') lehnte 1947 den Handel ab und steckt auf Ebene B4 in einem Kokon."
+      },
+      "sets_flag": "l3_hollis_read"
+    },
+    {
+      "type": "note",
       "id": "l3_manual",
       "name": "Wartungshandbuch",
       "sprite": "lab_desk",
@@ -760,6 +804,89 @@
         "title": "Zettel von Z.",
         "text": "Z. steckt unten in einem Kokon fest und braucht etwas Scharfes."
       }
+    },
+    {
+      "type": "event",
+      "id": "l3_ev_power",
+      "after_flag": "l3_power",
+      "actions": [
+        {
+          "do": "wait",
+          "time": 1.2
+        },
+        {
+          "do": "announce",
+          "lines": [
+            "Lautsprecher: *Gong* Notstrom aktiv.",
+            "Hollis: An alle Einheiten: Der Eindringling befindet sich auf der Labor-Ebene.",
+            "Hollis: Er darf B4 auf keinen Fall erreichen. Die Gäste dürfen nicht gestört werden."
+          ]
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Du: \"Die Gäste\". So steht es auch in der MJ-12-Akte."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "id": "l3_ev_blackout",
+      "x": 59,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "actions": [
+        {
+          "do": "blackout",
+          "time": 3.2
+        },
+        {
+          "do": "wait",
+          "time": 0.7
+        },
+        {
+          "do": "shadow",
+          "kind": "creature"
+        },
+        {
+          "do": "wait",
+          "time": 1.6
+        },
+        {
+          "do": "say",
+          "lines": [
+            "Du: W-was war DAS?!",
+            "Du: Das war kein Waschbär. Waschbären haben keine sechs Beine.",
+            "Du: Okay. Ganz ruhig atmen. Das kommt alles in die Folge."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "secret",
+      "id": "lazar",
+      "x": 2,
+      "y": 7,
+      "title": "Bob Lazar und Element 115",
+      "body": "BEHAUPTUNG:\n1989 erzählte Bob Lazar im Fernsehen, er habe nahe Area 51 an UFO-Antrieben gearbeitet. Die Raumschiffe würden mit \"Element 115\" betrieben.\n\nFAKT:\nElement 115 gibt es wirklich: Es heißt Moscovium und wurde 2003 erstmals in einem Labor in Dubna (Russland) künstlich hergestellt, nur wenige Atome. Es zerfällt aber in weniger als einer Sekunde und ist als Treibstoff völlig unbrauchbar. Lazars angebliche Abschlüsse an berühmten Universitäten ließen sich nie belegen. Seine Geschichte ist trotzdem bis heute populär."
+    },
+    {
+      "type": "secret",
+      "id": "mj12",
+      "x": 29,
+      "y": 11,
+      "title": "Majestic 12",
+      "body": "BEHAUPTUNG:\nPräsident Truman setzte 1947 eine geheime Gruppe aus zwölf Experten ein, \"Majestic 12\", die alles über die Aliens verwaltet. Es gibt sogar Dokumente darüber!\n\nFAKT:\nDie \"MJ-12-Papiere\" tauchten 1984 bei UFO-Forschern auf, angeblich anonym zugeschickt. Das FBI untersuchte sie und nannte sie eine komplette Fälschung. Fachleute fanden Fehler, etwa ein falsches Datumsformat und eine Unterschrift von Truman, die offenbar aus einem anderen Brief kopiert war. Merke: Ein Dokument ist nur so gut wie der Nachweis, woher es kommt."
+    },
+    {
+      "type": "secret",
+      "id": "wow",
+      "x": 92,
+      "y": 6,
+      "title": "Das Wow!-Signal",
+      "body": "BEHAUPTUNG:\n1977 empfingen Astronomen eine Botschaft von Außerirdischen. Die Regierung hat sie entschlüsselt und hält die Antwort geheim.\n\nFAKT:\nAm 15. August 1977 empfing das Radioteleskop \"Big Ear\" in Ohio ein ungewöhnlich starkes Signal, etwa 72 Sekunden lang. Der Astronom Jerry Ehman kreiste die Zeichen \"6EQUJ5\" auf dem Ausdruck ein und schrieb \"Wow!\" daneben. Das Signal wurde nie wieder empfangen. Eine sichere Erklärung gibt es bis heute nicht. Forscher vermuten eher natürliche Ursachen. Ungeklärt heißt eben noch nicht: Aliens."
     }
   ]
 }

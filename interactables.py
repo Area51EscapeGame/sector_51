@@ -10,6 +10,7 @@ Klassenhierarchie:
      ├─ Trigger               – unsichtbare Zone, die einmal Text auslöst
      ├─ Searchlight           – Gefahr: Suchscheinwerfer / Überwachungskamera
      ├─ Laser                 – Gefahr: Laserschranke / Energiebarriere
+     ├─ PushCrate             – Kiste, die man schieben und als Treppe benutzen kann
      └─ InteractableObject    – alles, was man mit E benutzen kann
          ├─ Note              – Text oder Dokument lesen
          ├─ Torch             – Fackel/Lampe (optional untersuchbar)
@@ -17,6 +18,7 @@ Klassenhierarchie:
          ├─ Door              – Tür/Tor, blockiert bis sie offen ist
          ├─ Receptacle        – nimmt Items auf (Sicherungskasten, Generator)
          ├─ PuzzleTrigger     – öffnet ein Rätsel (Tastenfeld, Funkgerät, ...)
+         ├─ SecretFile        – versteckte Geheimakte (Sammelobjekt, siehe dossiers.py)
          └─ Exit              – Levelausgang
 
 Die Objekte werden aus den Leveldaten (JSON) erzeugt. Ihr Zustand
@@ -36,8 +38,9 @@ import pygame
 import assets_gen
 import audio
 import conditions
+import dossiers
 from items import get_item
-from settings import TILE
+from settings import GRAVITY, MAX_FALL_SPEED, TILE
 
 
 class GameObject:
@@ -84,6 +87,9 @@ class GameObject:
     def is_interactable(self, play):
         return False
 
+    def on_respawn(self):
+        """Wird nach einem Respawn aufgerufen (z. B. Kiste oder Wache zurück an den Start)."""
+
     def powered(self, play):
         """Hat das Objekt Strom? (Ohne "power_flag" immer ja.)"""
         flag = self.data.get("power_flag")
@@ -92,6 +98,8 @@ class GameObject:
     def _light_is_on(self, play):
         light = self.data.get("light", {})
         if not self.powered(play) or self.flicker_off > 0:
+            return False
+        if play.blackout > 0.6:   # Stromausfall durch ein Story-Ereignis
             return False
         if light.get("blink") and int(self.time * 1.3) % 2:
             return False
@@ -311,6 +319,94 @@ class Laser(GameObject):
         color = tuple(int(c * 0.8) for c in self.color)
         return [(self.rect.centerx, y, 26, color)
                 for y in range(self.rect.top + step // 2, self.rect.bottom, step)]
+
+
+class PushCrate(GameObject):
+    """Schwere Kiste: Läuft man am Boden dagegen, schiebt man sie mit.
+
+    Sie ist fest (man kann darauf stehen) und fällt mit Schwerkraft von Kanten.
+    Nach einem Respawn steht sie wieder am Start, damit man sich nie
+    "festschieben" kann. Beispiel in den Leveldaten:
+        {"type": "pushcrate", "x": 30, "y": 11}
+    """
+
+    def __init__(self, data, level):
+        data.setdefault("sprite", "pushcrate")
+        super().__init__(data, level)
+        self.start = self.rect.topleft
+        self.reset()
+
+    def on_respawn(self):
+        self.reset()
+
+    def reset(self):
+        self.x, self.y = float(self.start[0]), float(self.start[1])
+        self.vy = 0.0
+        self.rect.topleft = self.start
+        self.scrape_timer = 0.0
+
+    def is_solid(self, game_data):
+        return True
+
+    def _blocked(self, rect):
+        """True, wenn das Rechteck in eine Wand oder ein anderes festes Objekt ragt."""
+        return rect.collidelist(self.level.get_solid_rects(rect, ignore=self)) != -1
+
+    def on_ground(self):
+        probe = self.rect.move(0, 1)
+        if self._blocked(probe):
+            return True
+        return any(plat.top == self.rect.bottom and probe.colliderect(plat)
+                   for plat in self.level.get_platform_rects(self.rect))
+
+    def try_push(self, dx, player_rect):
+        """Der Spieler läuft in die Kiste: Kiste genau um die Überlappung weiterschieben.
+
+        Gibt True zurück, wenn sich die Kiste bewegt hat.
+        """
+        if not self.on_ground() or player_rect.bottom <= self.rect.top + 2:
+            return False   # Kiste in der Luft oder der Spieler steht oben drauf
+        if dx > 0:
+            shift = player_rect.right - self.rect.left
+        else:
+            shift = player_rect.left - self.rect.right
+        moved = self.rect.move(shift, 0)
+        if shift == 0 or self._blocked(moved):
+            return False
+        self.rect = moved
+        self.x = float(moved.x)
+        if self.scrape_timer <= 0:
+            audio.play("push", volume=0.6)
+            self.scrape_timer = 0.3
+        return True
+
+    def update(self, dt, play):
+        super().update(dt, play)
+        self.scrape_timer -= dt
+        # Schwerkraft: fallen, bis die Kiste auf etwas Festem landet
+        if self.on_ground():
+            self.vy = 0.0
+            return
+        self.vy = min(self.vy + GRAVITY * dt, MAX_FALL_SPEED)
+        old_bottom = self.rect.bottom
+        self.y += self.vy * dt
+        self.rect.y = round(self.y)
+        for block in self.level.get_solid_rects(self.rect, ignore=self):
+            if self.rect.colliderect(block):
+                self.rect.bottom = block.top
+                self._land()
+        for plat in self.level.get_platform_rects(self.rect):
+            if old_bottom <= plat.top and self.rect.colliderect(plat):
+                self.rect.bottom = plat.top
+                self._land()
+        if self.rect.top > self.level.pixel_height:   # in einen Abgrund gefallen
+            self.reset()
+
+    def _land(self):
+        self.y = float(self.rect.y)
+        if self.vy > 150:
+            audio.play("land")
+        self.vy = 0.0
 
 
 # ===========================================================================
@@ -614,22 +710,73 @@ class PuzzleTrigger(InteractableObject):
         add_journal(self, play)
 
 
+class SecretFile(InteractableObject):
+    """Geheimakte: Beim ersten Lesen zählt sie als gefunden (Flag "secret_<id>").
+
+    Inhalt: "title" und "body" (Behauptung und Fakten). Man kann sie später
+    jederzeit im Journal unter "Geheimakten" noch einmal lesen.
+    """
+
+    def __init__(self, data, level):
+        data.setdefault("sprite", "secret_file")
+        data.setdefault("sprite_done", "secret_file_open")
+        data.setdefault("name", "Geheimakte")
+        data.setdefault("pulse", True)
+        super().__init__(data, level)
+
+    def is_done(self, game_data):
+        return game_data.has_flag(dossiers.flag_for(self.id))
+
+    def interact(self, play):
+        audio.play("inventory")
+        play.show_document("GEHEIMAKTE: " + self.data["title"], self.data["body"])
+        if not self.is_done(play.data):
+            play.data.set_flag(dossiers.flag_for(self.id))
+            play.found_secret(self.data["title"])
+
+    def draw_glow(self, surface, cam_x, cam_y, play):
+        if not self.is_done(play.data):   # nur ungelesene Akten leuchten
+            super().draw_glow(surface, cam_x, cam_y, play)
+
+    def get_lights(self, play):
+        if self.is_done(play.data):
+            return []
+        radius = 20 + 4 * math.sin(self.time * 2.2)
+        return [(self.rect.centerx, self.rect.centery, radius, (230, 190, 90))]
+
+
 class Exit(InteractableObject):
-    """Levelausgang. Funktioniert erst, wenn "requires" erfüllt ist."""
+    """Levelausgang. Funktioniert erst, wenn "requires" erfüllt ist.
+
+    Mit "choices" muss man sich vorher entscheiden (z. B. wie das Spiel endet).
+    Jede Möglichkeit hat dann ihren eigenen "exit_text"; ihre "id" wird als
+    gewähltes Ende gespeichert (siehe states/ending.py).
+    """
 
     def is_done(self, game_data):
         return conditions.check(self.data.get("requires"), game_data)
 
     def interact(self, play):
-        if self.is_done(play.data):
+        if not self.is_done(play.data):
+            play.say(self.data.get("locked_text", ["Hier geht es noch nicht weiter."]))
+        elif self.data.get("choices"):
+            play.open_choice(self.data.get("choice_title", "Entscheide dich"),
+                             self.data["choices"], lambda choice: self._chosen(play, choice))
+        else:
             audio.play(self.data.get("exit_sound", "door"))
             play.finish_level(self.data.get("exit_text", []))
-        else:
-            play.say(self.data.get("locked_text", ["Hier geht es noch nicht weiter."]))
+
+    def _chosen(self, play, choice):
+        play.data.ending = choice["id"]
+        audio.play(choice.get("sound", self.data.get("exit_sound", "door")))
+        play.finish_level(choice.get("exit_text", []))
 
 
 # ---------------------------------------------------------------------------
 # Fabrik: aus dem "type" in den Leveldaten das passende Objekt bauen
+#
+# Weitere Typen tragen sich aus anderen Dateien selbst ein, z. B. enemies.py
+# (Wachen und Drohnen) mit OBJECT_TYPES.update(...).
 # ---------------------------------------------------------------------------
 OBJECT_TYPES = {
     "decor": Decoration,
@@ -638,12 +785,14 @@ OBJECT_TYPES = {
     "trigger": Trigger,
     "searchlight": Searchlight,
     "laser": Laser,
+    "pushcrate": PushCrate,
     "note": Note,
     "torch": Torch,
     "container": Container,
     "door": Door,
     "receptacle": Receptacle,
     "puzzle": PuzzleTrigger,
+    "secret": SecretFile,
     "exit": Exit,
 }
 

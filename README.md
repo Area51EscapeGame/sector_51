@@ -15,12 +15,14 @@ Mail von „Z.“ behauptet: Die Aliens haben die Erde schon vor Jahrzehnten **s
 und heimlich übernommen**. Ihr Kontrollsignal, ein leises Summen, kommt aus
 „Sektor 51“, ganz unten unter der Area 51. Du schleichst dich nachts auf das
 Gelände, arbeitest dich durch vier Ebenen in die Tiefe und schaltest das Signal ab.
+Unterwegs meldet sich Z. per Handy, Direktor Hollis spricht über die Lautsprecher, und
+am Ende musst du dich entscheiden: Es gibt **vier Enden**.
 
 Ausführlich: siehe `docs/Sector51_Spielanleitung.pdf`.
 
 ## Im Browser spielen (ohne Installation)
 
-**https://area51escapegame.github.io/sector_51/**
+**https://razip5.github.io/sector-51/**
 
 Link öffnen, warten bis das Spiel geladen ist (beim ersten Mal einige Sekunden),
 einmal ins Bild klicken, fertig. Läuft in aktuellen Versionen von Chrome, Edge,
@@ -45,9 +47,10 @@ Benötigt werden `pygame` (Grafik, Eingabe, Ton) und `numpy` (Klangerzeugung).
 |------------------------|------------------------------------------------|
 | A / D oder Pfeiltasten | Laufen                                         |
 | Leertaste (auch W / ↑) | Springen (kurz drücken = kleiner Sprung)       |
+| W / S oder ↑ / ↓       | An einer Leiter klettern (Leertaste springt ab) |
 | E                      | Untersuchen / Benutzen / Dialog weiter         |
 | I                      | Inventar (dort mit E zwei Items kombinieren)   |
-| J                      | Journal: alle gefundenen Hinweise              |
+| J                      | Journal: Hinweise und Geheimakten (← / → Reiter) |
 | M                      | Ton aus / an                                   |
 | ESC                    | Pause (Speichern, Lautstärke, Steuerung)       |
 | F11                    | Vollbild an/aus (im Browser: Vollbild der Seite) |
@@ -63,8 +66,22 @@ Von Ebene zu Ebene wird es dunkler, kälter, schleimiger und fremdartiger.
 | 3 | Labor-Ebene | Stromausfall | Brennstoffschrank (Kalender im Büro + MJ-12-Akte im Archiv), Kabelrätsel (Farb-Norm im Büro + Handbuch im Archiv), Archiv nur mit dem Brecheisen aus Ebene 2 |
 | 4 | Sektor 51 / Containment | Das Signal | Z. aus dem Kokon befreien, Glyphen-Code = Wow!-Signal 6EQUJ5 (Ausdruck am Start + Glyphentafel in der Brutkammer) |
 
-Gefahren (Suchscheinwerfer, Kamera, Laser, Gruben) setzen dich nur zum letzten
-Checkpoint zurück. Es gibt **kein Game Over**.
+Dazu kommen auf jeder Ebene **Leitern** (in Ebene 4 Ranken) und **Schiebekisten**,
+mit denen man Dächer, Laufstege und hohe Blöcke erreicht.
+
+Gefahren (Suchscheinwerfer, Kamera, Laser, Gruben, **Wachen** und **Drohnen** auf
+Patrouille) setzen dich nur zum letzten Checkpoint zurück. Es gibt **kein Game Over**.
+
+## Wiederspielwert
+
+- **12 Geheimakten** (3 pro Ebene, meist oben auf Dächern und Laufstegen). Jede
+  trennt „Behauptung“ und „Fakt“ zu einer echten Verschwörungstheorie.
+- **Vier Enden:** Am Signal-Kern entscheidet man sich. Das vierte Ende gibt es nur
+  mit allen 12 Akten im selben Spielstand.
+- **Statistik und Bestzeit:** Nach dem Ende kommen Spielzeit, wie oft man erwischt
+  wurde und die gefundenen Akten. Rekorde stehen im Hauptmenü.
+- **Level wählen:** Erreichte Ebenen lassen sich direkt starten (neuer
+  Spielstand, zählt nicht für die Bestzeit).
 
 ## Projektstruktur
 
@@ -76,9 +93,12 @@ savegame.py          Spielfortschritt (GameData), Speichern/Laden, Migration, Op
 items.py             alle Gegenstände + Kombinations-Rezepte
 inventory.py         Inventar-Klasse
 conditions.py        Bedingungssystem ("requires" in den Leveldaten)
+dossiers.py          Geheimakten: zählen, prüfen, ob alle gefunden sind
 player.py            Spielfigur: Laufen, Springen, Kollision, Animation
 level.py             lädt ein Level aus JSON (inkl. look-Block und Zufalls-Deko)
 interactables.py     alle Objekte im Level (Klassenhierarchie, siehe unten)
+enemies.py           Wachen und Drohnen (Patrouille, Lichtkegel, Entdecken)
+events.py            Story-Ereignisse (Anrufe, Durchsagen, Blackout, Alarm, Beben)
 camera.py            Kamera folgt dem Spieler
 lighting.py          dynamisches Licht, Dunkelheit, Vignette
 particles.py         Partikel-System (Glut, Funken, Staub)
@@ -91,7 +111,7 @@ levels/              level1.json ... level4.json
 puzzles/             Puzzle-Basisklasse + Tastenfeld, Funk, Kabel, Glyphen
 states/              Menü, Intro, Spiel, Overlays (Pause, Inventar, Journal, ...), Ende
 ui/                  Pixel-Schrift, Dialogbox, HUD, Zeichenhelfer
-docs/                Spielanleitung mit Hintergrundgeschichte (PDF)
+docs/                Spielanleitung (PDF) + Skripte für Screenshots und PDF
 reference/           Stil-Referenzbild
 ```
 
@@ -104,9 +124,11 @@ darunterliegenden sichtbar.
 
 **Leveldaten statt hartcodierter Logik.** Ein Level ist eine JSON-Datei mit:
 - `map`: Textzeilen (`#` Fels, `B` Metall, `O` organisch, `F` Zaunsäule,
-  `-` Holzplattform, `w` Rückwand, `P` Start)
+  `-` Holzplattform, `H` Leiter, `w` Rückwand, `P` Start)
 - `objects`: Objekte mit `type`, Position (`x`, `y` in Tiles) und Texten
 - `objectives`: Ziele, die nacheinander im HUD angezeigt werden
+- `start`: Ausrüstung beim Direkteinstieg über „Level wählen“,
+  z. B. `{"items": ["crowbar"], "flags": []}`
 - `decor_random`: Deko, die zufällig, aber mit **festem Seed** verteilt wird
   (sieht bei jedem Start gleich aus)
 - `look`: Atmosphäre des Levels, ganz ohne Code-Änderung:
@@ -144,10 +166,50 @@ Lesen automatisch ins Notizbuch (Taste J). Man muss sich nichts merken.
 
 ```
 GameObject
- ├─ Decoration, Cover, Checkpoint, Trigger, Searchlight, Laser
+ ├─ Decoration, Cover, Checkpoint, Trigger, Searchlight, Laser, PushCrate
+ ├─ Guard ─ Drone                (enemies.py)
+ ├─ ScriptedEvent                (events.py)
  └─ InteractableObject           (alles, was man mit E benutzt)
-     ├─ Note, Torch, Container, Door, Receptacle, PuzzleTrigger, Exit
+     ├─ Note, Torch, Container, Door, Receptacle, PuzzleTrigger, SecretFile, Exit
 ```
+
+Neue Objekttypen in den Leveldaten (Beispiele aus den Leveln):
+
+```json
+{"type": "pushcrate", "x": 72, "y": 11}
+{"type": "guard", "id": "l2_guard", "x": 30, "y": 11, "patrol": [23, 40],
+ "look_back": true, "boost_flag": "l2_alarm"}
+{"type": "drone", "id": "l4_watcher", "x": 22, "y": 11, "patrol": [21, 36],
+ "fly": 4, "style": "alien", "speed": 30}
+{"type": "secret", "id": "roswell", "x": 28, "y": 11, "title": "Roswell, Juli 1947",
+ "body": "BEHAUPTUNG:\n...\n\nFAKT:\n..."}
+```
+
+- **Wachen** laufen zwischen `patrol` hin und her (in Tiles), bleiben an den Enden
+  stehen und schauen sich um (`look_back`). Ist `boost_flag` gesetzt, laufen sie
+  schneller. **Drohnen** fliegen in Zeile `fly` und leuchten nach unten. Wer im
+  Lichtkegel steht und nicht hinter einer Deckung, wird erwischt.
+- **Geheimakten** setzen beim Lesen das Flag `secret_<id>`. `dossiers.py` findet
+  alle Akten automatisch in den Level-Dateien. Eine neue Akte ist also nur ein neuer
+  Eintrag in einer JSON-Datei.
+
+**Story-Ereignisse** (`events.py`) starten beim Betreten einer Zone (`x`, `y`, `w`,
+`h`) oder sobald ein Flag gesetzt ist (`after_flag`). Ihre `actions` laufen
+nacheinander ab (`say`, `call`, `announce`, `blackout`, `alarm`, `shake`, `shadow`,
+`sound`, `flag`, `wait`):
+
+```json
+{"type": "event", "id": "l2_ev_alarm", "after_flag": "l2_radio_heard", "actions": [
+  {"do": "alarm", "time": 4.0},
+  {"do": "announce", "lines": ["Hollis: Unerlaubter Funkverkehr auf der Lagerfrequenz!"]},
+  {"do": "flag", "name": "l2_alarm"}]}
+```
+
+**Enden.** Hat ein `exit`-Objekt eine Liste `choices`, öffnet es statt des
+Levelwechsels eine Auswahl (`ChoiceState`). Jede Wahl hat `id`, `text`,
+`description`, optional `requires` (z. B. `{"all_secrets": true}`) und `exit_text`.
+Die `id` wird als `ending` gespeichert, `states/ending.py` zeigt das passende Ende
+(`ENDINGS`), danach die Statistik.
 
 **Rätsel** (`puzzles/`): Alle erben von `Puzzle` (`handle_event`, `update`,
 `draw`, `solve()`, `fail()`). Neue Rätselart = neue Unterklasse + Eintrag in
@@ -197,15 +259,37 @@ pygbag .          # dann http://localhost:8000 öffnen
 
 1. `levels/level5.json` anlegen (Aufbau wie die vorhandenen).
 2. In `settings.py` bei `LEVEL_FILES` eintragen.
-3. Fertig. Der Levelwechsel passiert automatisch über das `exit`-Objekt.
+3. Im `start`-Block eintragen, was man aus früheren Ebenen braucht (für „Level wählen“).
+4. Fertig. Der Levelwechsel passiert automatisch über das `exit`-Objekt.
 
 ## Speicherstand und Einstellungen
 
 - `savegame.json`: Fortschritt (Level, Flags, Inventar, Checkpoint, Journal).
   Automatisch an Checkpoints und beim Levelwechsel, manuell im Pausenmenü.
+  Enthält außerdem Spielzeit, Anzahl „Erwischt“ und das gewählte Ende.
 - `options.json`: Lautstärke Musik/Ambient und Effekte, Stummschaltung.
+- `records.json`: Rekorde, die einen neuen Spielstand überleben (Bestzeit,
+  gesehene Enden, meiste Akten, höchste erreichte Ebene).
 
-**Format-Version 2.** Alte Speicherstände (Version 1 aus dem Prototyp) werden
-beim Laden automatisch umgewandelt: Das Journal wird ergänzt, der Checkpoint
-zurückgesetzt, unbekannte Items werden aussortiert. Kaputte Dateien führen nicht
-zum Absturz. Zum Zurücksetzen einfach `savegame.json` löschen.
+Im Browser landen alle drei im `localStorage`.
+
+**Format-Version 3.** Alte Speicherstände werden beim Laden automatisch
+umgewandelt: Version 1 (Prototyp) bekommt ein Journal, der Checkpoint wird
+zurückgesetzt, unbekannte Items werden aussortiert. Version 2 bekommt die neuen
+Felder (Spielzeit, Erwischt, Ende). Kaputte Dateien führen nicht zum Absturz. Zum
+Zurücksetzen einfach `savegame.json` (und für die Rekorde `records.json`) löschen.
+
+## Spielanleitung neu erzeugen
+
+Die PDF-Anleitung entsteht per Skript, Bilder und Texte lassen sich also jederzeit
+aktualisieren. Dafür wird zusätzlich `reportlab` gebraucht (nur dafür, nicht fürs
+Spiel):
+
+```bash
+pip install reportlab
+python docs/screenshots.py      # Bilder aus dem Spiel nach docs/img/
+python docs/make_manual.py      # docs/Sector51_Spielanleitung.pdf
+```
+
+Die Screenshots entstehen unsichtbar (ohne Fenster und Ton). Der eigene Spielstand
+wird dabei nicht angefasst.

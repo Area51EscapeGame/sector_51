@@ -7,6 +7,8 @@ Aufbau einer Leveldatei (levels/levelX.json):
     look                  – Aussehen und Stimmung (siehe unten)
     intro                 – Texte beim ersten Betreten
     objectives            – Liste von Zielen; das erste nicht erledigte wird angezeigt
+    start                 – {"items": [...], "flags": [...]}: was man beim Direkteinstieg
+                            über "Level wählen" aus früheren Ebenen mitbekommt
     map                   – Tilemap als Liste von Textzeilen
     objects               – Liste aller Objekte (siehe interactables.py)
     decor_random          – Deko, die zufällig (aber mit festem Seed) verteilt wird
@@ -29,8 +31,11 @@ import pygame
 
 import assets_gen
 import conditions
-from interactables import Checkpoint, Cover, Decoration, create_object
-from settings import INTERACT_DISTANCE, LEVEL_DIR, PLATFORM_TILES, SOLID_TILES, TILE
+import enemies  # noqa: F401  (trägt "guard" und "drone" in OBJECT_TYPES ein)
+import events  # noqa: F401   (trägt "event" in OBJECT_TYPES ein)
+from interactables import Checkpoint, Cover, Decoration, PushCrate, create_object
+from settings import (INTERACT_DISTANCE, LADDER_TILES, LEVEL_DIR, PLATFORM_TILES, SOLID_TILES,
+                      TILE)
 
 
 class Level:
@@ -71,6 +76,8 @@ class Level:
         # Zufalls-Deko kommt an den Anfang der Liste -> wird hinter allem gezeichnet
         self.objects = self._random_decor(info.get("decor_random", []),
                                           info.get("seed", 1)) + self.objects
+        # Schiebekisten (brauchen eine eigene Liste für die Spieler-Physik)
+        self.pushables = [obj for obj in self.objects if isinstance(obj, PushCrate)]
 
     @staticmethod
     def _parse_map(rows):
@@ -153,17 +160,51 @@ class Level:
             for tx in range(rect.left // TILE - 1, rect.right // TILE + 2):
                 yield tx, ty
 
-    def get_solid_rects(self, rect):
-        """Feste Rechtecke (Tiles und geschlossene Türen) in der Nähe."""
+    def get_solid_rects(self, rect, ignore=None):
+        """Feste Rechtecke (Tiles, geschlossene Türen, Kisten) in der Nähe.
+
+        ignore: ein Objekt, das nicht mitzählt (eine Kiste prüft sich nicht selbst).
+        """
         solids = [pygame.Rect(tx * TILE, ty * TILE, TILE, TILE)
                   for tx, ty in self._tiles_near(rect) if self.tile_at(tx, ty) in SOLID_TILES]
-        solids += [obj.rect for obj in self.objects if obj.is_solid(self.data)]
+        solids += [obj.rect for obj in self.objects
+                   if obj is not ignore and obj.is_solid(self.data)]
         return solids
 
     def get_platform_rects(self, rect):
-        """Holzplattformen (nur von oben fest) in der Nähe."""
+        """Holzplattformen und Leiter-Enden (nur von oben fest) in der Nähe."""
         return [pygame.Rect(tx * TILE, ty * TILE, TILE, 4)
-                for tx, ty in self._tiles_near(rect) if self.tile_at(tx, ty) in PLATFORM_TILES]
+                for tx, ty in self._tiles_near(rect) if self._is_platform(tx, ty)]
+
+    def _is_platform(self, tx, ty):
+        tile = self.tile_at(tx, ty)
+        if tile in PLATFORM_TILES:
+            return True
+        # Das oberste Stück einer Leiter trägt wie ein Brett: Man kann oben stehen.
+        return tile in LADDER_TILES and self.tile_at(tx, ty - 1) not in LADDER_TILES
+
+    # ------------------------------------------------------------------
+    # Leitern
+    # ------------------------------------------------------------------
+    def ladder_at(self, rect):
+        """Mitte (x) der Leiter, an der das Rechteck gerade steht, sonst None."""
+        tx = rect.centerx // TILE
+        for ty in range(rect.top // TILE, (rect.bottom - 1) // TILE + 1):
+            if self.tile_at(tx, ty) in LADDER_TILES:
+                return tx * TILE + TILE // 2
+        return None
+
+    def ladder_below(self, rect):
+        """Mitte (x) einer Leiter direkt unter den Füßen (zum Hinunterklettern)."""
+        tx = rect.centerx // TILE
+        if self.tile_at(tx, rect.bottom // TILE) in LADDER_TILES:
+            return tx * TILE + TILE // 2
+        return None
+
+    def on_respawn(self):
+        """Nach einem Respawn: Kisten und Wachen zurück an ihren Start."""
+        for obj in self.objects:
+            obj.on_respawn()
 
     def is_ground_below(self, rect):
         """True, wenn direkt unter dem Rechteck fester Boden oder eine Plattform ist."""
@@ -176,7 +217,22 @@ class Level:
     def ground_type(self, rect):
         """Untergrund unter den Füßen (für Schrittgeräusche)."""
         tile = self.tile_at(rect.centerx // TILE, rect.bottom // TILE)
-        return {"B": "metal", "F": "metal", "-": "wood", "O": "squish"}.get(tile, "sand")
+        return {"B": "metal", "F": "metal", "H": "metal", "-": "wood",
+                "O": "squish"}.get(tile, "sand")
+
+    def line_of_sight(self, x1, y1, x2, y2):
+        """True, wenn zwischen den beiden Punkten keine feste Wand ist.
+
+        Einfaches Verfahren: Auf der Strecke alle 4 Pixel nachsehen, ob dort ein
+        festes Tile liegt. Für Lichtkegel von Wachen und Drohnen reicht das.
+        """
+        steps = max(1, int(max(abs(x2 - x1), abs(y2 - y1)) // 4))
+        for i in range(1, steps):
+            x = x1 + (x2 - x1) * i / steps
+            y = y1 + (y2 - y1) * i / steps
+            if self.tile_at(int(x) // TILE, int(y) // TILE) in SOLID_TILES:
+                return False
+        return True
 
     def is_hidden(self, rect):
         """Steht der Spieler komplett hinter einer Deckung?"""
@@ -233,3 +289,11 @@ class Level:
                 text += f" ({conditions.count_flags(progress, self.data)}/{len(progress)})"
             return text
         return None
+
+
+def read_level_info(filename):
+    """Liest nur Titel, Untertitel und Startausrüstung eines Levels (für die Level-Auswahl)."""
+    with open(os.path.join(LEVEL_DIR, filename), "r", encoding="utf-8") as file:
+        info = json.load(file)
+    return {"title": info.get("title", ""), "subtitle": info.get("subtitle", ""),
+            "start": info.get("start", {})}

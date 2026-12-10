@@ -13,7 +13,7 @@ import asyncio
 import pygame
 
 import audio
-from savegame import GameData, load_options, save_options
+from savegame import GameData, load_options, load_records, save_options
 from settings import FPS, HEIGHT, IS_WEB, KEYS_MUTE, MAX_SCALE, TITLE, WIDTH
 
 
@@ -35,6 +35,7 @@ class Game:
         self.running = True
         self.time = 0.0
         self.data = GameData()   # aktueller Spielfortschritt
+        self.records = load_records()   # Bestzeit, Enden usw. (über alle Spielstände)
         self.states = []
         audio.start(load_options())   # alle Sounds einmal vorberechnen
 

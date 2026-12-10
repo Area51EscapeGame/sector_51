@@ -34,9 +34,10 @@ def draw_slot(surface, x, y, size, icon=None, selected=False, marked=False):
 CONTROLS = [
     ("A / D  oder  Pfeile", "Laufen"),
     ("Leertaste", "Springen"),
+    ("W / S  oder  Pfeile", "Leiter hoch / runter"),
     ("E", "Untersuchen / Benutzen"),
     ("I", "Inventar (Items kombinieren)"),
-    ("J", "Journal (gefundene Hinweise)"),
+    ("J", "Journal + Geheimakten"),
     ("M", "Ton aus / an"),
     ("ESC", "Pause / Zurück"),
     ("F11", "Vollbild an/aus"),
@@ -52,6 +53,6 @@ def draw_controls(surface, rect):
     for key, action in CONTROLS:
         draw_text(surface, key, rect.x + 14, y, COLOR_GOLD)
         draw_text(surface, action, rect.x + 120, y, COLOR_TEXT)
-        y += LINE_HEIGHT + 3
+        y += LINE_HEIGHT + 1
     draw_text(surface, "ESC / Enter: zurück", rect.centerx, rect.bottom - 16, COLOR_TEXT_DIM,
               align="center")

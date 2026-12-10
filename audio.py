@@ -159,6 +159,29 @@ def _effects():
     fx["static"] = band_noise(0.4, 500, 6000, 20) * fade(n(0.4), 0.01, 0.1) * 0.25
     fx["install"] = concat(band_noise(0.04, 1000, 5000, 21) * decay(n(0.04), 60),
                            (sine(140, 0.15) + sine(420, 0.15) * 0.3) * decay(n(0.15), 25)) * 0.45
+    scrape = band_noise(0.25, 90, 900, 22) * (0.6 + 0.4 * np.sign(sine(30, 0.25)))
+    fx["push"] = scrape * fade(n(0.25), 0.02, 0.08) * 0.3
+    fx["climb"] = (sine(1450, 0.05) * 0.4 + band_noise(0.05, 1500, 5000, 23) * 0.3) \
+        * decay(n(0.05), 60) * 0.35
+    fx["alert"] = concat(square(520, 0.07) * decay(n(0.07), 20),
+                         square(780, 0.16) * decay(n(0.16), 10)) * 0.16
+    fx["gong"] = concat(bell(659, 0.45, 4), bell(523, 1.3, 3)) * 0.32
+    ring = silence(1.6)
+    burst = (sine(440, 0.4) + sine(480, 0.4)) * (0.5 + 0.5 * np.sign(sine(20, 0.4)))
+    for start in (0.0, 0.8):
+        place(ring, burst * fade(n(0.4), 0.01, 0.03), start, 0.12)
+    fx["ring"] = ring
+    fx["power_down"] = (sine(420, 0.9, 40) * 0.5 + band_noise(0.9, 60, 600, 24) * 0.3) \
+        * np.linspace(1, 0, n(0.9)) * 0.45
+    fx["rumble"] = band_noise(1.2, 20, 180, 25) * decay(n(1.2), 2.5) * 0.9
+    clicks = (np.random.default_rng(26).random(n(0.7)) > 0.93).astype(float)
+    fx["skitter"] = band_noise(0.7, 1800, 7000, 27) * clicks * fade(n(0.7), 0.05, 0.2) * 0.8
+    warble = sine(600, 2.4, 900) * (0.7 + 0.3 * sine(7, 2.4))
+    fx["ufo"] = warble * np.sin(np.linspace(0, np.pi, n(2.4))) * 0.12
+    secret = silence(0.9)
+    for i, freq in enumerate((392, 523, 659, 988)):
+        place(secret, bell(freq, 0.5, 6) * (0.6 + 0.4 * sine(5, 0.5)), i * 0.09, 0.3)
+    fx["secret"] = secret
     fx["shutdown"] = (sine(220, 2.5, 30) + 0.5 * sine(330, 2.5, 45)) * \
         np.linspace(1, 0, n(2.5)) * 0.35
     return fx

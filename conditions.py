@@ -19,10 +19,15 @@ def check(requires, data):
         "items"     -> diese Items müssen im Inventar sein
         "flags"     -> diese Flags müssen gesetzt sein
         "not_flags" -> diese Flags dürfen NICHT gesetzt sein
+        "all_secrets": true -> alle Geheimakten müssen gefunden sein
     data: GameData (Spielfortschritt)
     """
     if not requires:
         return True
+    if requires.get("all_secrets"):
+        import dossiers   # erst hier importieren (dossiers liest die Leveldateien)
+        if not dossiers.all_found(data):
+            return False
     for item_id in requires.get("items", []):
         if not data.inventory.has(item_id):
             return False
