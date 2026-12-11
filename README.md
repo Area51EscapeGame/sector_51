@@ -22,7 +22,7 @@ Ausführlich: siehe `docs/Sector51_Spielanleitung.pdf`.
 
 ## Im Browser spielen (ohne Installation)
 
-**https://Area51EscapeGame.github.io/sector-51/**
+**https://Area51EscapeGame.github.io/sector_51/**
 
 Link öffnen, warten bis das Spiel geladen ist (beim ersten Mal einige Sekunden),
 einmal ins Bild klicken, fertig. Läuft in aktuellen Versionen von Chrome, Edge,
