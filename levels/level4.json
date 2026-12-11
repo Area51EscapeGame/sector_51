@@ -138,6 +138,36 @@
       "dx": 4
     },
     {
+      "type": "trigger",
+      "id": "l4_trig_watcher",
+      "x": 17,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "text": [
+        "Du: Da schwebt ein... Auge? Es leuchtet den Boden ab, genau wie die Drohne im Labor.",
+        "Du: Die Wucherungen am Boden sind groß genug, um sich dahinter zu verstecken. Von Deckung zu Deckung, dann klappt das."
+      ]
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_growth",
+      "x": 21,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_growth",
+      "x": 26,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_growth",
+      "x": 32,
+      "y": 11
+    },
+    {
       "type": "drone",
       "id": "l4_watcher",
       "x": 22,
@@ -570,7 +600,7 @@
     {
       "type": "secret",
       "id": "why",
-      "x": 27,
+      "x": 28,
       "y": 11,
       "title": "Warum glauben wir das?",
       "body": "BEHAUPTUNG:\nWer der Theorie nicht glaubt, ist entweder naiv oder Teil der Vertuschung.\n\nFAKT:\nVerschwörungstheorien geben einfache Antworten auf komplizierte Fragen. Unser Gehirn hilft dabei: Es sieht Muster, auch wo Zufall ist, und merkt sich lieber, was zur eigenen Meinung passt (Bestätigungsfehler). Echte Geheimprojekte wie die U-2 machen Misstrauen verständlich. Gefährlich wird es, wenn jeder Gegenbeweis als \"Teil der Vertuschung\" gilt - dann kann man die Theorie gar nicht mehr überprüfen. Gute Frage: Was müsste passieren, damit ich meine Meinung ändere?"

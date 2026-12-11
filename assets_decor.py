@@ -505,7 +505,7 @@ def stair_door(label, width):
 
 
 def cover_crates(label, width):
-    """Gestapelte Metallkisten: Deckung vor der Überwachungskamera (Vordergrund)."""
+    """Gestapelte Metallkisten: Deckung vor Kamera, Wachen und Drohnen (Vordergrund)."""
     s = new_surface(32, 26)
     for x, y, w, h in ((0, 10, 18, 16), (16, 12, 16, 14), (4, 0, 14, 11)):
         fill_rect(s, OUT, x, y, w, h)
@@ -555,6 +555,28 @@ def cocoon(label, width):
         put_pixel(g, (180, 220, 255), 11, 14)
     else:
         pygame.draw.ellipse(s, darken(_FLESH[1], 1.3), (6, 8, 4, 10))
+    return Sprite(s, g)
+
+
+def cover_growth(label, width):
+    """Fleischige Wucherung: Deckung vor dem fremden Wächter in Ebene 4 (Vordergrund).
+
+    Gleich groß wie cover_crates, damit man genauso gut dahinter verschwinden kann.
+    """
+    s, g = new_surface(32, 26), new_surface(32, 26)
+    rng = _rng("growth", label)
+    # drei überlappende Klumpen (links, rechts, oben in der Mitte)
+    for x, y, w, h in ((0, 9, 18, 17), (14, 11, 18, 15), (6, 0, 18, 18)):
+        pygame.draw.ellipse(s, OUT, (x, y, w, h))
+        pygame.draw.ellipse(s, _FLESH[rng.randint(0, 2)], (x + 1, y + 1, w - 2, h - 2))
+        pygame.draw.ellipse(s, darken(_FLESH[1], 1.3), (x + 4, y + 3, w // 3, h // 4))
+    fill_rect(s, OUT, 0, 25, 32, 1)   # flacher Fuß, damit sie fest am Boden sitzt
+    # leuchtende Adern (damit man die Deckung auch im Dunkeln erkennt)
+    for _ in range(9):
+        x, y = rng.randint(5, 26), rng.randint(6, 22)
+        for dx, dy in ((0, 0), (1, 1), (2, 1)):
+            put_pixel(s, _VEIN, x + dx, y + dy)
+            put_pixel(g, darken(_VEIN, 0.7), x + dx, y + dy)
     return Sprite(s, g)
 
 
@@ -777,7 +799,7 @@ DECOR_BUILDERS = {
     "file_cabinet": file_cabinet, "warning_light": warning_light, "generator": generator,
     "wiring_box": wiring_box, "fuel_cabinet": fuel_cabinet, "calendar": calendar,
     "security_cam": security_cam, "vent_boards": vent_boards, "stair_door": stair_door,
-    "slime_puddle": slime_puddle, "cover_crates": cover_crates,
+    "slime_puddle": slime_puddle, "cover_crates": cover_crates, "cover_growth": cover_growth,
     "cocoon": cocoon, "tentacle": tentacle, "vine_hang": vine_hang, "mushroom": mushroom,
     "spore_pod": spore_pod, "alien_machine": alien_machine, "eggs": eggs, "backpack": backpack,
     "printout_frame": printout_frame, "glyph_wall": glyph_wall, "glyph_console": glyph_console,

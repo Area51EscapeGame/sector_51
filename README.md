@@ -22,7 +22,7 @@ Ausführlich: siehe `docs/Sector51_Spielanleitung.pdf`.
 
 ## Im Browser spielen (ohne Installation)
 
-**https://Area51EscapeGame.github.io/sector_51/**
+**https://razip5.github.io/sector-51/**
 
 Link öffnen, warten bis das Spiel geladen ist (beim ersten Mal einige Sekunden),
 einmal ins Bild klicken, fertig. Läuft in aktuellen Versionen von Chrome, Edge,
@@ -189,6 +189,10 @@ Neue Objekttypen in den Leveldaten (Beispiele aus den Leveln):
   stehen und schauen sich um (`look_back`). Ist `boost_flag` gesetzt, laufen sie
   schneller. **Drohnen** fliegen in Zeile `fly` und leuchten nach unten. Wer im
   Lichtkegel steht und nicht hinter einer Deckung, wird erwischt.
+- Unter einer Drohne kann man **nicht einfach durchlaufen**: Der Lichtfleck ist so
+  breit, dass sie einen vorher bemerkt. Jede Drohnen-Strecke braucht deshalb
+  **Deckungen** (`cover`) auf dem Boden, hinter denen man abwartet, bis sie über
+  einen hinweggeflogen ist. Der Checkpoint davor muss außerhalb ihrer Strecke liegen.
 - **Geheimakten** setzen beim Lesen das Flag `secret_<id>`. `dossiers.py` findet
   alle Akten automatisch in den Level-Dateien. Eine neue Akte ist also nur ein neuer
   Eintrag in einer JSON-Datei.

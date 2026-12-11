@@ -5,7 +5,7 @@ Klassenhierarchie:
 
     GameObject                – alles mit Position und Bild (auch reine Deko)
      ├─ Decoration            – nur Deko (Zaun, Busch, Rohr, Kokon, ...)
-     ├─ Cover                 – Deckung vor Scheinwerfern (Vordergrund)
+     ├─ Cover                 – Deckung vor Scheinwerfern, Wachen, Drohnen (Vordergrund)
      ├─ Checkpoint            – Wiedereinstiegspunkt
      ├─ Trigger               – unsichtbare Zone, die einmal Text auslöst
      ├─ Searchlight           – Gefahr: Suchscheinwerfer / Überwachungskamera
@@ -154,7 +154,10 @@ class Decoration(GameObject):
 
 
 class Cover(GameObject):
-    """Felsbrocken im Vordergrund. Wer ganz dahinter steht, ist versteckt."""
+    """Felsbrocken, Kistenstapel oder Wucherung im Vordergrund.
+
+    Wer ganz dahinter steht, ist versteckt: vor Scheinwerfern, Wachen und Drohnen.
+    """
 
     foreground = True
 

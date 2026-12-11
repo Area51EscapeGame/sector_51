@@ -663,8 +663,21 @@
       "h": 3,
       "text": [
         "Du: Der Wartungsgang. Der Boden ist teilweise eingebrochen. Und es tropft Schleim von der Decke.",
-        "Du: Und da oben surrt eine Drohne. Ihr Licht zeigt nach unten. Nur nicht drunter stehen bleiben."
+        "Du: Und da oben surrt eine Drohne. Ihr Licht zeigt nach unten. Unter ihr kommt man nicht einfach durch.",
+        "Du: Aber hinter den Kistenstapeln sieht sie mich nicht. Abwarten, bis sie drüber weg ist, dann weiter."
       ]
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 61,
+      "y": 11
+    },
+    {
+      "type": "cover",
+      "sprite": "cover_crates",
+      "x": 69,
+      "y": 11
     },
     {
       "type": "drone",
@@ -672,7 +685,7 @@
       "x": 66,
       "y": 11,
       "patrol": [
-        61,
+        62,
         70
       ],
       "fly": 4

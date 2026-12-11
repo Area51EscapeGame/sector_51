@@ -214,7 +214,7 @@ def main():
 
     play = studio.scene(3, 61, flags=["l3_power"], settle=30)
     drone = studio.find(play, "l3_drone")
-    drone.x = 65 * TILE
+    drone.x = 62 * TILE        # schwebt genau über der Deckung, hinter der du wartest
     studio.settle(play, 5)
     studio.shot("drone")
 

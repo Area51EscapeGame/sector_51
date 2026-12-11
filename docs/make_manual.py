@@ -668,7 +668,8 @@ def build_story(b):
         "gähnen Abgründe. Dazu kommen <b>Wachen</b>, die mit der Taschenlampe ihre Runden drehen, "
         "und <b>Drohnen</b>, die von oben den Boden absuchen.")
     b.two_figures(("guard", "Eine Wache auf ihrer Runde. Hinter den Kisten bist du sicher."),
-                  ("drone", "Drohnen leuchten schmal nach unten. Lauf durch, wenn sie wegfliegen."))
+                  ("drone", "Drohnen leuchten nach unten. Warte hinter einer Deckung, bis sie "
+                            "über dich hinweg ist, dann lauf weiter."))
     b.p("Gerätst du in einen Lichtkegel, erscheint ein <b>„!“</b> über der Wache, und einen "
         "Wimpernschlag später bist du erwischt. Wachen bleiben am Ende ihrer Runde stehen und "
         "schauen sich um, manche drehen sich sogar noch einmal um. Nach einem Alarm laufen sie "

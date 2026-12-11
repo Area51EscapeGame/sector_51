@@ -6,6 +6,12 @@ leuchten mit einer Lampe. Steht der Spieler im Lichtkegel, nicht hinter einer
 Deckung und ohne Wand dazwischen, wird er nach einer kurzen Gnadenfrist
 entdeckt und muss zurück zum letzten Checkpoint. Ein Game Over gibt es nicht.
 
+Wichtig für Drohnen: Unter einer Drohne kann man nicht einfach durchrennen.
+Der Lichtfleck ist (mit der Spielerbreite) 36 px breit, der Spieler läuft 95 px/s
+und braucht also mindestens 0,28 s, die Drohne entdeckt ihn aber schon nach 0,25 s.
+Darum braucht jede Drohnen-Strecke Deckungen ("cover") am Boden, hinter denen man
+wartet, bis die Drohne über einen hinweggeflogen ist.
+
 Klassenhierarchie (Ergänzung zu interactables.py):
 
     GameObject

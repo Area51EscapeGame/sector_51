@@ -633,7 +633,7 @@
       "name": "Warnschild",
       "sprite": "sign_shaft",
       "x": 55,
-      "y": 8,
+      "y": 10,
       "text": [
         "WARTUNGSSCHACHT - LASERSICHERUNG AKTIV. Betreten nur mit Genehmigung."
       ]
